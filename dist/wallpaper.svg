@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="393" height="852" viewBox="0 0 393 852">
+<title>黄色大眼角色壁纸</title>
+<rect width="393" height="852" fill="#fffef8"/>
+<!-- User reference: tall yellow silhouette, green eyes, side-facing mouth and pale belly. -->
+<path fill="#f7cb39" d="M393 166C360 139 314 127 272 132C219 137 178 155 145 187C109 199 85 225 82 259C76 280 86 294 83 310L76 321Q74 330 88 337C100 359 111 372 125 391C147 424 150 470 141 511C132 555 110 594 81 637L0 751V852H393Z"/>
+<path fill="#eab42b" d="M393 180C374 171 357 171 343 179C383 235 377 302 366 357C352 424 369 492 393 528Z"/>
+<path fill="#f9d54d" d="M112 233C126 185 193 151 251 150C275 149 286 158 280 167C275 174 242 172 211 180C172 190 145 207 124 236Z"/>
+<!-- Far eye partially hidden by the profile -->
+<path fill="#9bbd50" d="M110 210C91 216 81 235 82 257C82 274 86 282 92 285C99 266 104 243 110 210Z"/>
+<path fill="#252c22" d="M100 227C88 227 81 245 82 261Q82 276 88 280C94 262 99 246 100 227Z"/>
+<!-- Main eye: flattened, chunky Duolingo-like shapes -->
+<path fill="#a7c95a" d="M180 192C210 177 245 184 262 210C279 237 271 269 248 283C219 301 185 291 170 267C153 242 158 208 180 192Z"/>
+<path fill="#c7df86" d="M182 202C199 187 229 186 247 203C222 198 198 211 188 229C179 244 179 257 183 273C163 256 164 220 182 202Z"/>
+<ellipse cx="231" cy="239" rx="27" ry="30" fill="#202621"/>
+<!-- Short horizontal mouth matches reference expression -->
+<path d="M83 326Q120 322 164 327" stroke="#91601d" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M92 338Q123 334 151 338" stroke="#ffdc65" stroke-width="6" fill="none" stroke-linecap="round"/>
+<!-- Soft belly and relaxed arm -->
+<path fill="#f3dda6" d="M0 751C57 677 100 643 139 647C194 649 226 703 267 739C311 776 350 781 393 778V852H0Z"/>
+<path fill="#eab42b" d="M393 543C365 575 360 617 365 671L379 767L393 769Z"/>
+<path d="M383 603Q373 671 388 741" stroke="#d49a26" stroke-width="7" fill="none" stroke-linecap="round"/>
+</svg>

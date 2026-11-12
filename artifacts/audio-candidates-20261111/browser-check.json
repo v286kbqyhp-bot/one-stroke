@@ -1,0 +1,329 @@
+{
+  "playlist": [
+    "Baguira.mp3",
+    "Boy.mp3",
+    "Sudo.mp3"
+  ],
+  "playlistBoundary": "simulated ended events, actual track loading/playback verified",
+  "allEightLevelsWon": true,
+  "bubbleUndo": true,
+  "wrongRouteVariant": true,
+  "muteAndMusicControls": true,
+  "redCrossOncePerGesture": true,
+  "pageErrors": [],
+  "failedResponses": [],
+  "sourceStarts": [
+    {
+      "duration": 0.030770833333333334,
+      "rate": 1
+    },
+    {
+      "duration": 0.030770833333333334,
+      "rate": 1
+    },
+    {
+      "duration": 0.030770833333333334,
+      "rate": 1
+    },
+    {
+      "duration": 0.030770833333333334,
+      "rate": 1
+    },
+    {
+      "duration": 0.030770833333333334,
+      "rate": 1
+    },
+    {
+      "duration": 0.030770833333333334,
+      "rate": 1
+    },
+    {
+      "duration": 0.030770833333333334,
+      "rate": 1
+    },
+    {
+      "duration": 0.06820833333333333,
+      "rate": 1
+    },
+    {
+      "duration": 2.784479166666667,
+      "rate": 1
+    },
+    {
+      "duration": 0.030770833333333334,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 0.060145833333333336,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 2.784479166666667,
+      "rate": 1
+    },
+    {
+      "duration": 0.030770833333333334,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 0.9850000143051147
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 0.9850000143051147
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 0.9850000143051147
+    },
+    {
+      "duration": 0.030770833333333334,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 2.784479166666667,
+      "rate": 1
+    },
+    {
+      "duration": 0.030770833333333334,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 2.784479166666667,
+      "rate": 1
+    },
+    {
+      "duration": 0.030770833333333334,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 2.784479166666667,
+      "rate": 1
+    },
+    {
+      "duration": 0.030770833333333334,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 2.784479166666667,
+      "rate": 1
+    },
+    {
+      "duration": 0.030770833333333334,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 2.784479166666667,
+      "rate": 1
+    },
+    {
+      "duration": 0.030770833333333334,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 1.1049375,
+      "rate": 1
+    },
+    {
+      "duration": 2.784479166666667,
+      "rate": 1
+    }
+  ]
+}

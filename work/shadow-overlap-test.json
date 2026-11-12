@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "type": "one-line-light-editor",
+  "title": "重叠模式对照（独立测试数据）",
+  "cols": 5,
+  "rows": 4,
+  "edges": [
+    [
+      "1,1",
+      "0,1"
+    ],
+    [
+      "0,1",
+      "0,0"
+    ],
+    [
+      "1,1",
+      "1,2"
+    ],
+    [
+      "1,2",
+      "2,2"
+    ]
+  ],
+  "active": [
+    "1,1",
+    "0,1",
+    "0,0",
+    "1,2",
+    "2,2"
+  ],
+  "start": "1,1",
+  "repeatNodes": false,
+  "exact": [],
+  "sequence": [],
+  "lamps": [
+    {
+      "id": "test-lamp",
+      "name": "测试灯",
+      "direction": 7,
+      "on": true
+    }
+  ],
+  "triggers": {}
+}

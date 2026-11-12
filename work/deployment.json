@@ -1,0 +1,17 @@
+{
+  "url": "https://zidyi-one-line.v286kbqyhp.workers.dev",
+  "version": "37a3d4f4-4547-4eb2-b7a0-8c1bf276d1a9",
+  "date": "2026-11-12",
+  "checks": [
+    "49 automated rule/drag/gaze timing tests passed",
+    "Browser drag invalid/valid, click connect, undo, shadow blocking and switch-off verified",
+    "Current E2 gaze fixed and previous E3 gaze active verified in level 3",
+    "14 sampled frames confirmed shared lid and clipping boundary"
+  ],
+  "limitation": "Real iOS/Android background audio recovery still requires device testing.",
+  "pages_url": "https://zidyi-one-line.pages.dev",
+  "existing_pages_preserved": "https://zidyi.pages.dev",
+  "pages_verification": "Not updated this deployment: OAuth missing pages:write",
+  "china_direct_access": "Not verified on an independent mainland connection without proxy",
+  "latest_fix": "compact-board-37: adaptive board crop, larger elements, flesh player ribbon; original motion and shadow logic retained"
+}

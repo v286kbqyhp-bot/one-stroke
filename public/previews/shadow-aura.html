@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>暗影 · 紫焰预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0c10;color:#d8cedf;font:14px/1.6 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif}main{max-width:1000px;margin:auto;padding:28px 20px}header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}h1{font-size:20px;font-weight:500;margin:0}p{margin:4px 0 0;color:#a79aad}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#06080b}.sample{position:relative;aspect-ratio:1;overflow:hidden;background:#283032 url('./dungeon-floor.svg') 47% 67% / 460px auto}.sample:before{content:'';position:absolute;inset:0;background:#07090d88}.sample svg{width:100%;height:100%;position:relative;display:block}button{font:inherit;color:#e0d3ed;background:#25202d;border:1px solid #50435c;border-radius:20px;padding:8px 16px;cursor:pointer}button:focus-visible{outline:2px solid #c08bff;outline-offset:4px}footer{margin-top:20px;color:#a79aad;font-size:12px}@media(max-width:600px){main{padding:20px 12px}.grid{grid-template-columns:repeat(2,1fr)}header{align-items:start}h1{font-size:18px}p{max-width:230px}} 
+</style><main><header><div><h1>暗影 · 紫焰</h1><p>黑色轮廓，紫光从边缘溢出。</p></div><button id="motion" aria-pressed="false">暂停</button></header><div class="grid" id="grid"></div><footer>6 个既有轮廓 · 独立光效预览，未接入关卡</footer></main>
+<script type="module">
+const grid=document.querySelector('#grid'),samples=[];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=reduced.matches,clock=0,last=0;
+for(let i=0;i<6;i++){
+ const response=await fetch(`../assets/shadow-blocks/shadow-block-${String(i+1).padStart(2,'0')}.svg`);
+ if(!response.ok)throw Error('暗影素材未加载');
+ const doc=new DOMParser().parseFromString(await response.text(),'image/svg+xml');
+ const d=doc.querySelector('clipPath path').getAttribute('d'),id=`a${i}`;
+ const box=document.createElement('div');box.className='sample';
+ box.innerHTML=`<svg viewBox="-52 -52 200 200" role="img" aria-label="紫光暗影 ${i+1}"><defs><path id="${id}" d="${d}"/><filter id="${id}blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter><filter id="${id}soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="1.1"/></filter><radialGradient id="${id}pool"><stop stop-color="#8940d9" stop-opacity=".4"/><stop offset="1" stop-color="#7132b3" stop-opacity="0"/></radialGradient></defs><path d="M-52 48H148" stroke="#89918e" stroke-width="1.6" opacity=".35"/><ellipse cx="48" cy="49" rx="74" ry="63" fill="url(#${id}pool)"/><g class="aura"><use class="glow" href="#${id}" fill="#542879" stroke="#8436da" stroke-width="9" filter="url(#${id}blur)"/><use href="#${id}" fill="#06060b" stroke="#08070e" stroke-width="4" stroke-linejoin="round"/><use class="rim" href="#${id}" fill="none" stroke="#a864ec" stroke-width="1.1"  opacity=".65" stroke-linejoin="round"/></g></svg>`;
+ grid.append(box);
+ samples.push({i,rim:box.querySelector('.rim'),glow:box.querySelector('.glow')});
+}
+// The black silhouette stays fixed. Only the soft light shifts and breathes.
+function draw(t){for(const s of samples){
+ const phase=t*.85+s.i*1.39;
+ const x=Math.sin(phase)*2.4,y=Math.sin(phase*.73+1.7)*1.8;
+ s.glow.setAttribute('transform',`translate(${x} ${y})`);
+ s.glow.setAttribute('stroke-width',String(8+Math.sin(phase*1.17)*2));
+ s.glow.setAttribute('opacity',String(.7+Math.sin(phase*.91)*.18));
+ s.rim.setAttribute('opacity',String(.24+Math.sin(phase*.91)*.08));
+}}
+const button=document.querySelector('#motion');function label(){button.textContent=paused?'播放':'暂停';button.setAttribute('aria-pressed',String(paused));}
+button.onclick=()=>{paused=!paused;label()};reduced.onchange=()=>{paused=reduced.matches;label();draw(clock)};label();draw(0);
+function frame(now){if(!document.hidden&&!paused){clock+=Math.min((now-last)/1000,.05);draw(clock)}last=now;requestAnimationFrame(frame)}requestAnimationFrame(frame);
+</script></html>

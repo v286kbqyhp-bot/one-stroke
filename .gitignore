@@ -1,0 +1,16 @@
+# Local account cache and credentials
+.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Local tools and generated Python cache
+node_modules/
+work/vector-tools/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store

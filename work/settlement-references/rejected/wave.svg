@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360">
+<!-- User-selected Naiwa Hub waving reference; simplified into the existing wallpaper palette. -->
+<path fill="#d8a326" d="M85 267Q68 285 65 320L40 336Q33 349 52 350L93 347Q106 344 99 331L113 300M178 284L201 325Q195 335 202 342L264 350Q281 346 267 337L236 325Q232 289 206 267Z"/>
+<path fill="#62592e" d="M65 325L41 337Q32 350 52 350L93 347Q107 344 99 332L98 326M202 327Q194 339 204 344L263 350Q280 347 268 339L236 328Z"/>
+<path fill="#f7cb39" d="M89 122C104 98 105 50 131 30C148 15 178 17 192 37C205 53 197 80 201 101C206 127 229 156 234 198C243 247 220 290 173 300C113 315 63 291 53 251C39 209 62 160 89 122Z"/>
+<path fill="#eab42b" d="M191 57C199 82 189 95 201 119C225 159 249 229 220 269C201 300 147 313 106 296C160 298 203 264 212 218C220 168 192 121 185 101Z"/>
+<path fill="#f2dfa3" d="M124 139C148 118 177 128 194 153C212 181 221 218 204 246C184 275 104 279 80 248C62 222 84 167 124 139Z"/>
+<path fill="#f7cb39" d="M190 104Q219 119 257 103L278 86L288 111C263 145 221 158 201 145Z"/>
+<path fill="#62592e" d="M270 99Q269 88 274 84Q279 83 278 94L282 78Q285 74 288 78L286 93L293 78Q299 75 299 82L294 98Q301 88 304 94Q306 101 292 117Q278 126 269 113Z" transform="translate(-8 0)"/>
+<path fill="#f7cb39" d="M78 148Q56 162 57 193Q60 219 95 217L137 207L131 184L96 186Q87 181 97 161Z"/>
+<path fill="#62592e" d="M128 185Q138 173 151 178Q160 181 152 187Q169 186 166 193L155 197Q168 197 161 204L151 207Q160 209 152 214L131 215L123 203Z"/>
+<g transform="translate(151 57)"><ellipse rx="14" ry="17" fill="#a7c95a"/><path d="M-8 12C-17-8-4-20 8-11C-6-11-11 1-8 12Z" fill="#c7df86"/><ellipse cx="4" cy="1" rx="8" ry="11" fill="#252c22"/></g>
+<g transform="translate(192 53) rotate(-12)"><ellipse rx="8" ry="14" fill="#a7c95a"/><ellipse cx="3" rx="5" ry="10" fill="#252c22"/></g>
+<path d="M166 84Q183 91 196 85" fill="none" stroke="#8b651c" stroke-width="3" stroke-linecap="round"/>
+<path d="M120 47Q134 22 163 27" fill="none" stroke="#f9d54d" stroke-width="10" stroke-linecap="round"/>
+</svg>

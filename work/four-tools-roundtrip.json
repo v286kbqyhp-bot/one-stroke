@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "type": "one-line-light-editor",
+  "title": "四工具回归（测试用）",
+  "cols": 8,
+  "rows": 7,
+  "edges": [
+    [
+      "1,1",
+      "2,1"
+    ],
+    [
+      "2,1",
+      "3,1"
+    ],
+    [
+      "3,1",
+      "4,1"
+    ],
+    [
+      "4,1",
+      "4,2"
+    ],
+    [
+      "4,2",
+      "4,3"
+    ]
+  ],
+  "active": [
+    "1,1",
+    "2,1",
+    "3,1",
+    "4,1",
+    "4,2",
+    "4,3"
+  ],
+  "start": "1,1",
+  "repeatNodes": false,
+  "exact": [],
+  "sequence": [],
+  "lamps": [
+    {
+      "id": "lamp-mwb1jg9o-gfyd",
+      "name": "灯 1",
+      "direction": 2,
+      "on": true
+    }
+  ],
+  "triggers": {
+    "2,1": {
+      "kind": "rotate",
+      "lampId": "lamp-mwb1jg9o-gfyd",
+      "turn": 1,
+      "steps": 1,
+      "once": false
+    },
+    "3,1": {
+      "kind": "rotate",
+      "lampId": "lamp-mwb1jg9o-gfyd",
+      "turn": -1,
+      "steps": 1,
+      "once": false
+    },
+    "4,1": {
+      "kind": "direction",
+      "lampId": "lamp-mwb1jg9o-gfyd",
+      "turn": 1,
+      "steps": 1,
+      "once": false,
+      "direction": 4
+    }
+  }
+}

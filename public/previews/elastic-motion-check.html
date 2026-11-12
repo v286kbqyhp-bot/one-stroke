@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><title>连接线过渡检查</title><style>body{margin:24px;background:white;font:16px system-ui;color:#263025}main{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}svg{width:100%;background:#fafaf8}p{text-align:center}</style><main></main><script type="module">
+import {ribbon,mergingRibbon} from '../elastic-geometry.mjs';
+for(const progress of [.2,.5,.75,.9,1]){const a={x:48,y:80},b={x:148,y:80},el=document.createElement('section');el.innerHTML=`<p>${Math.round(progress*100)}%</p><svg viewBox="0 0 196 210"><path d="${mergingRibbon(a,b,22,progress)}" fill="#202820"/><circle cx="48" cy="80" r="30" fill="#343c35"/><circle cx="148" cy="80" r="30" fill="#343c35"/><g transform="translate(0 90)"><path d="${ribbon(a,b,22)}" fill="#f7cb39"/><circle cx="48" cy="80" r="30" fill="#f7cb39"/><circle cx="148" cy="80" r="30" fill="#f7cb39"/></g></svg>`;document.querySelector('main').append(el);}
+</script>

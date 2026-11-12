@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff">
+<title>一笔画</title><link rel="stylesheet" href="style.css?v=unlock-2">
+</head>
+<body>
+<div id="device"><i class="side-key action-key"></i><i class="side-key volume-up"></i><i class="side-key volume-down"></i><i class="side-key power-key"></i><div id="screen"><div id="island" aria-hidden="true"><span class="lens"></span></div><main id="game" aria-label="一笔画第一关" inert>
+<p id="instruction" class="sr-only">从黄色圆，一笔连到黑色圆</p>
+<svg id="board" viewBox="0 0 1000 500" preserveAspectRatio="none" role="img" aria-label="从左侧黄色圆按住拖动到右侧黑色圆">
+<path id="line" fill="none" stroke="#ffc800" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="start"><circle class="base" cx="120" cy="257" r="35" fill="#dda800"/><circle cx="120" cy="250" r="35" fill="#ffc800"/></g>
+<g id="end"><circle class="base" cx="880" cy="257" r="35" fill="#151719"/><circle id="endFace" cx="880" cy="250" r="35" fill="#303337"/></g>
+</svg>
+<div id="result" hidden><button id="replay" aria-label="再画一次"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 7a8 8 0 1 1-1 9M5 3v5h5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<p id="accessible" class="sr-only" aria-live="polite"></p>
+<button id="keyboard" class="keyboard-only">开始连线（方向键移动，连到终点完成，Esc 重试）</button>
+</main>
+<section id="lock" aria-label="上滑开始游戏">
+<img class="wallpaper" src="wallpaper.svg" alt="" draggable="false">
+<div class="status-icons" aria-hidden="true"><svg viewBox="0 0 78 18"><g fill="currentColor"><rect x="0" y="11" width="3" height="5" rx="1"/><rect x="5" y="8" width="3" height="8" rx="1"/><rect x="10" y="5" width="3" height="11" rx="1"/><rect x="15" y="2" width="3" height="14" rx="1"/></g><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M26 6q8-7 16 0M29 9q5-4 10 0M32 12q2-2 4 0"/></g><circle cx="34" cy="15" r="1.3" fill="currentColor"/><rect x="50" y="3" width="24" height="12" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="52" y="5" width="20" height="8" rx="1.5" fill="currentColor"/><path d="M76 7v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+<time id="clock" datetime="08:00" aria-label="早上八点"><span>8:00</span></time>
+<button id="unlock" aria-label="开始游戏，也可以向上拖动"><span></span></button>
+</section>
+</div></div>
+<script src="app.js?v=unlock-2"></script>
+</body></html>

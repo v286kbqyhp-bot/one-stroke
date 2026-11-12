@@ -1,0 +1,42 @@
+[
+  {
+    "level": "1",
+    "minHaloBoardEnvelopeGap": 67.72,
+    "step": 168.0
+  },
+  {
+    "level": "2",
+    "minHaloBoardEnvelopeGap": 13.11,
+    "step": 62.0
+  },
+  {
+    "level": "3",
+    "minHaloBoardEnvelopeGap": 6.31,
+    "step": 62.0
+  },
+  {
+    "level": "4",
+    "minHaloBoardEnvelopeGap": 20.84,
+    "step": 41.333333333333336
+  },
+  {
+    "level": "5",
+    "minHaloBoardEnvelopeGap": 20.84,
+    "step": 41.333333333333336
+  },
+  {
+    "level": "6",
+    "minHaloBoardEnvelopeGap": 20.84,
+    "step": 41.333333333333336
+  },
+  {
+    "level": "7",
+    "minHaloBoardEnvelopeGap": 28.7,
+    "step": 31.0
+  },
+  {
+    "level": "8",
+    "minHaloBoardEnvelopeGap": 12.53,
+    "step": 54.0
+  }
+]

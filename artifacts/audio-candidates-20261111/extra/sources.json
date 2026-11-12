@@ -1,0 +1,53 @@
+{
+  "new_candidates_only": true,
+  "integrated": false,
+  "sources": [
+    {
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "url": "https://kenney.nl/assets/interface-sounds",
+      "files": [
+        "undo-A.wav"
+      ],
+      "original": "back_003.wav"
+    },
+    {
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "url": "https://kenney.nl/assets/ui-audio",
+      "files": [
+        "undo-B.wav",
+        "undo-C.wav"
+      ],
+      "originals": [
+        "mouserelease1.wav",
+        "rollover6.wav"
+      ]
+    },
+    {
+      "author": "EZduzziteh",
+      "license": "CC0-1.0",
+      "url": "https://opengameart.org/content/pop-sounds-0",
+      "files": [
+        "pop1.wav",
+        "pop2.wav",
+        "pop3.wav",
+        "pop7.wav"
+      ]
+    },
+    {
+      "author": "HaelDB",
+      "license": "CC0-1.0",
+      "url": "https://opengameart.org/content/ui-sounds-0",
+      "files": [
+        "synth-ui-2.wav",
+        "synth-ui-4.wav"
+      ],
+      "originals": [
+        "#2.wav",
+        "#4.wav"
+      ]
+    }
+  ],
+  "review": "按来源、文件分类和时长筛选，尚未人工听审。用途为建议，等待用户选择。"
+}

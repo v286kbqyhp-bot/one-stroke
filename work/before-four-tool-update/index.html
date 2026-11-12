@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>一笔画 · 关卡编辑器</title>
+  <link rel="stylesheet" href="editor.css?v=1">
+</head>
+<body>
+  <header class="app-header">
+    <h1>一笔画<span>关卡编辑器</span></h1>
+    <div class="file-actions">
+      <button id="new-level">新建</button>
+      <button id="save-level">保存关卡</button>
+      <button id="export-level">导出 JSON</button>
+      <button id="import-level">导入</button>
+      <input id="import-file" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+  <nav class="steps" aria-label="编辑步骤">
+    <button data-stage="1" aria-current="step"><span>1</span>画路线</button>
+    <button data-stage="2"><span>2</span>选入场点</button>
+    <button data-stage="3"><span>3</span>设规则</button>
+    <button data-stage="4"><span>4</span>试玩</button>
+  </nav>
+  <main class="workspace">
+    <section class="canvas-section" aria-label="关卡画布">
+      <div class="canvas-toolbar">
+        <div><h2 id="stage-title">画出可走的路线</h2><p id="stage-help">沿圆点拖动，或依次点击同一行、同一列的两个点。</p></div>
+        <div class="canvas-actions"><button id="erase-tool" aria-pressed="false">擦除</button><button id="undo" disabled>撤销</button><button id="redo" disabled>重做</button></div>
+      </div>
+      <div id="board-wrap" class="board-wrap">
+        <svg id="editor-board" viewBox="0 0 900 760" role="application" tabindex="0" aria-label="圆点关卡编辑区，使用鼠标或触控编辑，试玩时也可用方向键移动"></svg>
+      </div>
+      <div class="canvas-footer"><span id="board-summary">空白圆点网格</span><span class="legend"><i class="dot-yellow"></i>本体 <i class="dot-shadow"></i>影子 <i class="dot-rule"></i>机关</span></div>
+      <div id="status" class="status" role="status" aria-live="polite">从一条小路线开始，随时可以调整。</div>
+    </section>
+    <aside class="inspector" aria-label="关卡设置">
+      <section class="settings-group">
+        <h2>关卡</h2>
+        <label for="level-title">名称</label><input id="level-title" maxlength="80" placeholder="给这个实验起个名字">
+        <div class="two-fields"><label>列数<input id="grid-cols" type="number" min="3" max="20"></label><label>行数<input id="grid-rows" type="number" min="3" max="20"></label></div>
+        <label for="saved-levels">已保存的关卡</label><select id="saved-levels"><option value="">选择关卡…</option></select>
+        <p id="save-state" class="hint">草稿自动保存在当前浏览器。</p>
+      </section>
+      <section id="selection-settings" class="settings-group" hidden>
+        <h2>入场点</h2><p class="hint">点击圆点切换是否入场。试玩只保留选中的点及它们之间的路线。</p>
+        <div class="button-row"><button id="select-route-nodes">选中路线上的点</button><button id="deselect-all">全部取消</button></div>
+      </section>
+      <section id="node-settings" class="settings-group" hidden>
+        <h2 id="selected-node-title">选择一个入场点</h2>
+        <p id="select-node-hint" class="hint">在画布点击圆点，设置起点、经过序号或机关。</p>
+        <div id="node-controls" hidden>
+          <button id="set-start" class="wide">设为起点</button>
+          <label for="exact-order">必须是第几个经过的点</label>
+          <div class="inline-field"><input id="exact-order" type="number" min="1" placeholder="例如 3"><button id="set-exact">设置</button></div>
+          <p class="hint">第 1 个就是起点；指定点需由画笔亲自经过。</p>
+          <button id="append-sequence" class="wide">加入必经顺序</button>
+          <div id="trigger-controls">
+            <label for="trigger-kind">经过此点的机关</label><select id="trigger-kind"><option value="none">无机关</option><option value="rotate">转动一盏灯</option><option value="toggle">切换一盏灯的开关</option></select>
+            <div id="trigger-options" hidden>
+              <label for="trigger-lamp">控制哪盏灯</label><select id="trigger-lamp"></select>
+              <div id="rotation-options" class="two-fields"><label>方向<select id="trigger-turn"><option value="1">顺时针</option><option value="-1">逆时针</option></select></label><label>角度<select id="trigger-steps"><option value="1">45°</option><option value="2">90°</option><option value="4">180°</option></select></label></div>
+              <label class="check-label"><input id="trigger-once" type="checkbox">每轮只触发一次</label>
+              <p class="hint">到达时触发；起点初始不触发。转灯后，旧笔画的影子也会更新。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="rules-settings" class="settings-group" hidden>
+        <h2>经过规则</h2>
+        <label class="check-label"><input id="repeat-nodes" type="checkbox">允许再次经过节点</label>
+        <p class="hint">线段始终不能重复手画。开启后，可绕回同一机关点再次触发。</p>
+        <h3>指定序号</h3><div id="exact-list" class="rule-list"></div>
+        <h3>必经顺序</h3><div id="sequence-list" class="rule-list"></div>
+        <p class="hint">“先经过谁，再经过谁”，中间可以经过其他点。</p>
+      </section>
+      <section id="lamp-settings" class="settings-group" hidden>
+        <div class="group-heading"><h2>灯光实验</h2><button id="add-lamp">添加灯</button></div>
+        <p class="hint">灯在左上，影子就向右下一格；八方向同理。多盏灯的覆盖叠加。</p>
+        <div id="lamp-list"></div>
+      </section>
+      <section id="play-settings" class="settings-group" hidden>
+        <h2 id="play-heading">逐步试玩</h2><p class="hint">点击相邻点或沿路线拖动；也可用方向键。松手保留进度；满足通关条件后仍可继续试走。</p>
+        <div id="play-progress" class="progress-text"></div><div id="play-event" class="event-text"></div>
+        <div class="button-row"><button id="play-back">退一步</button><button id="play-reset">重新开始</button></div>
+        <div id="play-path" class="path-text"></div>
+        <h3>灯光当前状态</h3><div id="play-lamps"></div>
+        <p class="hint">影子只来自手画路径；关灯或转灯后，旧影子随之消失。影子不挡路。</p>
+      </section>
+      <div class="next-action"><button id="next-stage" class="primary wide">下一步：选入场点</button></div>
+    </aside>
+  </main>
+  <script type="module" src="editor.mjs?v=1"></script>
+</body>
+</html>

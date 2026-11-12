@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "type": "one-line-light-editor",
+  "title": "闭环回归（测试用）",
+  "cols": 5,
+  "rows": 5,
+  "edges": [
+    [
+      "0,0",
+      "1,0"
+    ],
+    [
+      "1,0",
+      "1,1"
+    ],
+    [
+      "1,1",
+      "0,1"
+    ],
+    [
+      "0,1",
+      "0,0"
+    ]
+  ],
+  "active": [
+    "0,0",
+    "1,0",
+    "1,1",
+    "0,1"
+  ],
+  "start": "0,0",
+  "repeatNodes": true,
+  "exact": [],
+  "sequence": [],
+  "lamps": [
+    {
+      "id": "loop-lamp",
+      "name": "灯 1",
+      "direction": 7,
+      "on": true
+    }
+  ],
+  "triggers": {
+    "0,0": {
+      "kind": "rotate",
+      "lampId": "loop-lamp",
+      "turn": 1,
+      "steps": 1,
+      "once": false
+    }
+  }
+}

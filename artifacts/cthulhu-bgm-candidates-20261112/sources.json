@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-12",
+  "review": "依据作者说明筛选；尚未人工听审与游戏内混音验收",
+  "candidates": [
+    {
+      "id": "ancient-caverns",
+      "author": "congusbongus",
+      "source": "https://opengameart.org/content/ancient-caverns-horror-ambient-loop",
+      "file": "caverns_0.ogg",
+      "loop": "作者标注 seamless loop",
+      "license": "CC0-1.0",
+      "downloaded": true,
+      "local": "/Users/a488/Documents/ChatGPT/4h极限一笔画小游戏/artifacts/cthulhu-bgm-candidates-20261112/ancient-caverns.ogg",
+      "integrated": false,
+      "seconds": 136.29,
+      "sha256": "5c841ef1a7bacd2a038801ecee0741e200d1cf1cd08f36a6a89cce95bcfb6a8a"
+    },
+    {
+      "id": "deep-humidity",
+      "author": "TinyWorlds",
+      "source": "https://opengameart.org/content/deep-humidity",
+      "file": "deep-humidity.ogg",
+      "loop": "尚未验证接缝",
+      "license": "CC0-1.0",
+      "downloaded": true,
+      "local": "/Users/a488/Documents/ChatGPT/4h极限一笔画小游戏/artifacts/cthulhu-bgm-candidates-20261112/deep-humidity.ogg",
+      "integrated": false,
+      "seconds": 131.11,
+      "sha256": "08852f14e96347c15f16d3e4a3e9bb3142c4b976627e852b8978602f30b98dec"
+    },
+    {
+      "id": "unsolved-investigation",
+      "author": "isaiah658",
+      "source": "https://opengameart.org/content/unsolved-investigation",
+      "file": "Unsolved-Investigation-isaiah658_0.ogg",
+      "loop": "作者标注 seamless loop",
+      "license": "CC0-1.0",
+      "downloaded": true,
+      "local": "/Users/a488/Documents/ChatGPT/4h极限一笔画小游戏/artifacts/cthulhu-bgm-candidates-20261112/unsolved-investigation.ogg",
+      "integrated": false,
+      "seconds": 48.0,
+      "sha256": "2877e423ff90cb99b3082840e66cf79d69a809708466c6f27c750c0e1ce2a912"
+    },
+    {
+      "id": "dark-cavern",
+      "author": "Paul Wortmann",
+      "source": "https://opengameart.org/content/dark-cavern-ambient",
+      "file": "dark_cavern_ambient_002.ogg",
+      "loop": "作者标注第 2 版 continuous loop",
+      "license": "CC0-1.0",
+      "downloaded": true,
+      "local": "/Users/a488/Documents/ChatGPT/4h极限一笔画小游戏/artifacts/cthulhu-bgm-candidates-20261112/dark-cavern.ogg",
+      "integrated": false,
+      "seconds": 120.0,
+      "sha256": "d010bb0c3f9e9f855e0ce36486f30673db414739c02d62344398197927fdc24a"
+    },
+    {
+      "id": "dark-shrine",
+      "author": "qubodup (remix of yd)",
+      "source": "https://opengameart.org/content/dark-shrine-loop",
+      "file": "qubodup-yd-DarkShrineLoop-OpenGameArt.ogg",
+      "loop": "作者提供循环版本",
+      "license": "CC0-1.0",
+      "downloaded": true,
+      "local": "/Users/a488/Documents/ChatGPT/4h极限一笔画小游戏/artifacts/cthulhu-bgm-candidates-20261112/dark-shrine.ogg",
+      "integrated": false,
+      "seconds": 56.57,
+      "sha256": "9580618dc851f70c3a11b5ff87672867de44cd38b35dabf926d6befde20e78d0"
+    }
+  ]
+}

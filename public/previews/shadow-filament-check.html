@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:24px;background:#fff;font:16px sans-serif}svg{max-width:100%;width:720px}text{fill:#555;font-size:12px}</style><svg viewBox="0 0 720 660" id="stages"></svg><script type="module">
+import {shadowLinkMarkup} from '../shadow-link-motion.mjs?v=18';
+const stages=[['0.4s',.4/1.8,0],['0.9s',.9/1.8,0],['接触 1.45s',1.45/1.8,0],['融合 1.6s',1.6/1.8,0],['完成 1.8s',1,0],['拉细',1,.3],['回缩',1,.47]];
+document.querySelector('svg').innerHTML=stages.map(([label,progress,release],i)=>{const a={x:200,y:45+i*90},b={x:400,y:45+i*90};return `<text x="30" y="${a.y}">${label}</text>${shadowLinkMarkup(a,b,20,{progress,release,releasing:release>0})}<circle cx="200" cy="${a.y}" r="28" fill="#343c35"/><circle cx="400" cy="${a.y}" r="28" fill="#343c35"/>`;}).join('');
+</script>

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "type": "one-line-light-editor",
+  "title": "手动参考解（独立测试）",
+  "cols": 5,
+  "rows": 4,
+  "edges": [],
+  "active": [],
+  "start": null,
+  "repeatNodes": false,
+  "exact": [],
+  "sequence": [],
+  "lamps": [],
+  "triggers": {}
+}

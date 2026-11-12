@@ -1,0 +1,6 @@
+# Shadow fingers emerge continuously from the cracks, not flesh.
+for x,y,angle,n in [(292,202,0,3),(125,416,-90,1),(238,633,-90,2),(72,739,0,3)]:
+ s.append(f'<g transform="translate({x} {y}) rotate({angle})" fill="#03090d">')
+ for i in range(n):
+  dy=i*10;s.append(f'<path d="M-2 {dy}C4 {dy-1} 9 {dy-8} 18 {dy-6}Q24 {dy-5} 25 {dy-1}C17 {dy-5} 12 {dy+1} 8 {dy+4}L-2 {dy+6}Z"/>')
+ s.append('</g>')

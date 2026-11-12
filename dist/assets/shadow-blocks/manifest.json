@@ -1,0 +1,294 @@
+{
+  "version": 1,
+  "source": "User-selected blocker C; authored SVG variants",
+  "items": [
+    {
+      "id": "shadow-block-01",
+      "src": "shadow-block-01.svg",
+      "viewBox": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "background": "transparent",
+      "role": "visual-only"
+    },
+    {
+      "id": "shadow-block-02",
+      "src": "shadow-block-02.svg",
+      "viewBox": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "background": "transparent",
+      "role": "visual-only"
+    },
+    {
+      "id": "shadow-block-03",
+      "src": "shadow-block-03.svg",
+      "viewBox": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "background": "transparent",
+      "role": "visual-only"
+    },
+    {
+      "id": "shadow-block-04",
+      "src": "shadow-block-04.svg",
+      "viewBox": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "background": "transparent",
+      "role": "visual-only"
+    },
+    {
+      "id": "shadow-block-05",
+      "src": "shadow-block-05.svg",
+      "viewBox": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "background": "transparent",
+      "role": "visual-only"
+    },
+    {
+      "id": "shadow-block-06",
+      "src": "shadow-block-06.svg",
+      "viewBox": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "background": "transparent",
+      "role": "visual-only"
+    },
+    {
+      "id": "shadow-block-07",
+      "src": "shadow-block-07.svg",
+      "viewBox": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "background": "transparent",
+      "role": "visual-only"
+    },
+    {
+      "id": "shadow-block-08",
+      "src": "shadow-block-08.svg",
+      "viewBox": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "background": "transparent",
+      "role": "visual-only"
+    },
+    {
+      "id": "shadow-block-09",
+      "src": "shadow-block-09.svg",
+      "viewBox": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "background": "transparent",
+      "role": "visual-only"
+    },
+    {
+      "id": "shadow-block-10",
+      "src": "shadow-block-10.svg",
+      "viewBox": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "background": "transparent",
+      "role": "visual-only"
+    },
+    {
+      "id": "shadow-block-11",
+      "src": "shadow-block-11.svg",
+      "viewBox": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "background": "transparent",
+      "role": "visual-only"
+    },
+    {
+      "id": "shadow-block-12",
+      "src": "shadow-block-12.svg",
+      "viewBox": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "background": "transparent",
+      "role": "visual-only"
+    },
+    {
+      "id": "shadow-block-13",
+      "src": "shadow-block-13.svg",
+      "viewBox": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "background": "transparent",
+      "role": "visual-only"
+    },
+    {
+      "id": "shadow-block-14",
+      "src": "shadow-block-14.svg",
+      "viewBox": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "background": "transparent",
+      "role": "visual-only"
+    },
+    {
+      "id": "shadow-block-15",
+      "src": "shadow-block-15.svg",
+      "viewBox": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "background": "transparent",
+      "role": "visual-only"
+    },
+    {
+      "id": "shadow-block-16",
+      "src": "shadow-block-16.svg",
+      "viewBox": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "background": "transparent",
+      "role": "visual-only"
+    },
+    {
+      "id": "shadow-block-17",
+      "src": "shadow-block-17.svg",
+      "viewBox": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "background": "transparent",
+      "role": "visual-only"
+    },
+    {
+      "id": "shadow-block-18",
+      "src": "shadow-block-18.svg",
+      "viewBox": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "background": "transparent",
+      "role": "visual-only"
+    }
+  ]
+}

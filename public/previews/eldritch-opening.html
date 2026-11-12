@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090d0e"><title>单眼开场预览</title><style>
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:#050808;color:#d5d7c9}*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center}main{position:relative;width:min(100vw,calc(100dvh * 393 / 790));height:100dvh;max-height:100dvh;overflow:hidden;background:#090d0e}#eye{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.actions{position:absolute;left:15%;right:15%;bottom:max(9%,env(safe-area-inset-bottom));display:grid;gap:15px}button{font:inherit;cursor:pointer;touch-action:manipulation}button,.back{min-height:54px;color:#d5d7c9;background:linear-gradient(#28312e,#171f1d);border:1px solid #677369;border-radius:2px;box-shadow:inset 0 1px #9ca68e30,0 4px 12px #0006;font-size:19px;font-weight:500;letter-spacing:.12em}button:hover{background:#303e37;border-color:#b3bda5}button:active{background:#17241e;translate:0 1px}button:focus-visible,.back:focus-visible,input:focus-visible{outline:2px solid #d1d6be;outline-offset:5px}#start{border-color:#8e9a80;color:#eef0dc}::selection{background:#6b7c67;color:#fff}#settings-panel{position:absolute;inset:auto 12% 8%;background:#111a17;border:1px solid #677369;padding:24px;z-index:2}#settings-panel[hidden]{display:none}h1{margin:0 0 24px;font-size:22px;font-weight:500}label{display:flex;justify-content:space-between;align-items:center;margin:22px 0;font-size:16px}input{accent-color:#94a885;width:22px;height:22px}#close{width:100%;margin-top:14px;font-size:16px;letter-spacing:0}main.settings .actions{visibility:hidden}.back{position:absolute;bottom:22px;left:20%;right:20%;display:grid;place-items:center;text-decoration:none;font-size:16px;letter-spacing:0}main.entering #eye{opacity:0;transform:scale(1.1);transition:opacity .55s ease,transform .55s ease}main.entering .actions{opacity:0;transition:opacity .25s ease}@media(prefers-reduced-motion:reduce){main.entering #eye,main.entering .actions{transition:none}}
+
+/* Approved poster, raised to leave the bottom clear for the two actions. */
+main{background:#091219}#eye{top:0%;height:auto;aspect-ratio:1030/1526;object-fit:contain;mask-image:linear-gradient(#000 0 85%,transparent 100%)}
+.actions{left:19%;right:19%;bottom:max(8%,env(safe-area-inset-bottom));gap:14px}
+.actions button{position:relative;min-height:54px;background:linear-gradient(110deg,#18242a,#101b21);border:1px solid #78817e;color:#e2e1d5;box-shadow:inset 0 0 0 3px #0a141b,inset 0 0 0 4px #59656455,0 5px 14px #0005;border-radius:0;letter-spacing:.25em;padding-left:.25em;font-family:"Songti SC","STSong",serif;font-weight:600;font-size:22px}
+.actions #start{border-color:#b1aba0;background:linear-gradient(110deg,#344146,#202e34);color:#f4eee0}
+.actions button:hover{border-color:#e9dfcb;background:#34464c}.actions button:active{background:#0c1b23}
+#settings-panel{background:#111e25;border-color:#78817e;color:#e2e1d5}
+
+/* Menu typography recedes into the approved poster. */
+.actions{left:25%;right:25%;bottom:max(4.5%,env(safe-area-inset-bottom));gap:3px}
+.actions button,.actions #start{min-height:52px;padding:8px 0 8px .32em;border:0;background:transparent;box-shadow:none;color:#e9e1d5;font-size:23px;font-weight:500;letter-spacing:.32em;text-shadow:0 2px 5px #0009;transition:color .18s ease,background .18s ease}
+.actions #settings{color:#b9b6b0;font-size:18px}
+.actions button::before,.actions button::after{content:"";position:absolute;top:50%;width:24px;height:1px;background:#a79d8b;opacity:0;transition:opacity .18s ease}
+.actions button::before{left:8px}.actions button::after{right:8px}
+.actions #start::before,.actions #start::after{opacity:.65}
+.actions button:hover,.actions #start:hover{background:transparent;color:#fff7e6}.actions button:hover::before,.actions button:hover::after{opacity:1}
+.actions button:active{color:#b9ac99;translate:0 1px}
+#settings-panel{inset:auto 20% 4.5%;background:#0a141bed;border:0;border-top:1px solid #67716e;padding:22px 10px;color:#e9e1d5}
+#settings-panel h1{font-family:"Songti SC","STSong",serif;font-size:21px;font-weight:500;letter-spacing:.2em}
+#close{background:transparent;box-shadow:none;border:0;border-top:1px solid #67716e;font-family:"Songti SC","STSong",serif;color:#e9e1d5}
+@media(prefers-reduced-motion:reduce){.actions button,.actions button::before,.actions button::after{transition:none}}
+
+.actions{left:24%;right:24%;bottom:max(4.5%,env(safe-area-inset-bottom));gap:12px}
+.actions button,.actions #start,.actions #settings{padding:0;min-height:0;display:block;width:100%;border:0;border-radius:32px;background:transparent;box-shadow:none;text-shadow:none;letter-spacing:0;transition:filter .15s,transform .15s}
+.actions button::before,.actions button::after{display:none}
+.actions button svg{display:block;width:100%;height:auto;overflow:visible}
+.actions button text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:21px;font-weight:600;letter-spacing:3px;transform:translateX(1.5px)}
+.actions button:hover,.actions #start:hover{background:transparent;filter:brightness(1.08)}
+.actions button:active{transform:translateY(2px);translate:none;filter:brightness(.96)}
+.actions button:focus-visible{outline:2px solid #e9e1cf;outline-offset:5px}
+
+/* SVG fronts advance from the entire top edge. */
+.actions button .top-texture{color:#776d5f;pointer-events:none}
+.actions #settings .top-texture{color:#a2b6b5}
+.actions button,.actions #start,.actions #settings{transition:transform .14s ease;filter:none}
+.actions button:hover,.actions #start:hover{filter:none}
+.actions button:active{transform:none;filter:none}
+.actions button[data-state="pressed"]{transform:translateY(3px) scale(.985)}
+@media(prefers-reduced-motion:reduce){.actions button{transition:none!important}}
+
+/* Pointer pressing never paints an exterior focus frame. Keyboard focus stays inside. */
+.actions button:focus{outline:none}
+.actions button:focus-visible{outline:1px dashed #8b9389;outline-offset:-9px}
+.actions button:active,.actions button[data-state="pressed"]{outline:none}
+
+#level-frame{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;background:#fff;z-index:4}
+#iris-transition{position:absolute;border-radius:50%;background:#0e161c;z-index:6;pointer-events:none;transform:translate(-50%,-50%)}
+#iris-transition::before{content:"";position:absolute;left:15%;top:13%;width:20%;height:10%;border-radius:50%;background:#d8dddc;transform:rotate(-48deg)}#iris-transition::after{content:"";position:absolute;left:79%;top:72%;width:6%;height:6%;border-radius:50%;background:#e6e9e6}#iris-transition[hidden]{display:none}
+#opening.transitioning .actions{pointer-events:none;opacity:0;transition:opacity .2s}
+#opening.transitioning #eye{transition:none;opacity:1;transform:none}
+</style></head><body><main id="opening"><img id="eye" src="eldritch-poster-traced.svg" alt="海报中的斜向单眼，黑色虹膜带白色高光"><iframe id="level-frame" title="游戏关卡" src="../" inert></iframe><div id="iris-transition" hidden></div><nav class="actions" aria-label="游戏菜单"><button id="start" aria-label="开始"><svg viewBox="0 0 240 64" aria-hidden="true"><defs></defs><rect x="2" y="5" width="236" height="57" rx="28.5" fill="#62675f"/><rect x="2" y="1" width="236" height="57" rx="28.5" fill="#d8d0c0"/><defs><clipPath id="startGrain"><rect x="2" y="1" width="236" height="57" rx="28.5"/></clipPath></defs><g clip-path="url(#startGrain)"><defs><clipPath id="startGrainFront"><path class="creep-layer"/></clipPath></defs><g class="top-texture" clip-path="url(#startGrainFront)" opacity=".38" style="mix-blend-mode:luminosity"><svg x="2" y="1" width="236" height="57" viewBox="200 1300 650 157" preserveAspectRatio="none"><image href="eldritch-poster-traced.svg" width="1030" height="1526"/></svg></g></g><path d="M113 19Q111 18 111 21V43Q111 46 114 44L132 34Q135 32 132 30Z" fill="#263333"/></svg></button><button id="settings" aria-label="设置"><svg viewBox="0 0 240 64" aria-hidden="true"><defs></defs><rect x="2" y="5" width="236" height="57" rx="28.5" fill="#101f26"/><rect x="2" y="1" width="236" height="57" rx="28.5" fill="#2b3c43"/><defs><clipPath id="settingsGrain"><rect x="2" y="1" width="236" height="57" rx="28.5"/></clipPath></defs><g clip-path="url(#settingsGrain)"><defs><clipPath id="settingsGrainFront"><path class="creep-layer"/></clipPath></defs><g class="top-texture" clip-path="url(#settingsGrainFront)" opacity=".38" style="mix-blend-mode:luminosity"><svg x="2" y="1" width="236" height="57" viewBox="200 1300 650 157" preserveAspectRatio="none"><image href="eldritch-poster-traced.svg" width="1030" height="1526"/></svg></g></g><g transform="translate(105 17) scale(.1171875)" fill="#e0e6df"><path d="M237.94,107.21a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A111.92,111.92,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.63a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z"/></g></svg></button></nav><section id="settings-panel" hidden aria-labelledby="settings-title"><h1 id="settings-title">设置</h1><label>音效<input id="sound" type="checkbox" checked></label><label>音乐<input id="music" type="checkbox" checked></label><button id="close">返回</button></section></main><script>
+const main=document.querySelector('main'),panel=document.querySelector('#settings-panel'),settings=document.querySelector('#settings');
+settings.onclick=()=>{panel.hidden=false;main.classList.add('settings');document.querySelector('#sound').focus()};
+function close(){panel.hidden=true;main.classList.remove('settings');settings.focus()}document.querySelector('#close').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close()});
+for(const key of ['sound','music']){const input=document.getElementById(key);try{input.checked=localStorage.getItem('eldritch-preview-'+key)!=='false'}catch{}input.onchange=()=>{try{localStorage.setItem('eldritch-preview-'+key,String(input.checked))}catch{}}}
+const frameElement=document.querySelector('#level-frame'),iris=document.querySelector('#iris-transition');
+let travelling=false;
+async function readyLevel(){
+ const deadline=performance.now()+45000;
+ while(performance.now()<deadline){
+  const doc=frameElement.contentDocument,unlock=doc?.getElementById('unlock');
+  if(unlock&&!unlock.disabled){unlock.click();await new Promise(r=>setTimeout(r,650));return doc;}
+  const retry=doc?.getElementById('startup');if(retry&&!retry.disabled&&!doc.getElementById('loading-screen').hidden){retry.click()}
+  await new Promise(r=>setTimeout(r,150));
+ }
+ throw new Error('关卡资源加载超时，请重试');
+}
+const levelReady=readyLevel();levelReady.catch(()=>{});
+document.querySelector('#start').onclick=async()=>{
+ if(travelling)return;travelling=true;main.classList.add('transitioning');
+ const w=main.clientWidth,h=main.clientHeight,diameter=w*.295;
+ const origin={left:w*.485,top:w*1.019,width:diameter,height:diameter};
+ const cover=Math.hypot(w,h)*2.1;
+ const set=o=>Object.assign(iris.style,Object.fromEntries(Object.entries(o).map(([k,v])=>[k,v+'px'])));
+ const animate=async(from,to,duration)=>{set(from);if(!lessMotion.matches)await iris.animate([Object.fromEntries(Object.entries(from).map(([k,v])=>[k,v+'px'])),Object.fromEntries(Object.entries(to).map(([k,v])=>[k,v+'px']))],{duration,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'}).finished;set(to);iris.getAnimations().forEach(a=>a.cancel())};
+ iris.hidden=false;set(origin);
+ try{
+  await animate(origin,{left:w/2,top:h/2,width:cover,height:cover},650);
+  const doc=await levelReady;
+  frameElement.style.visibility='visible';frameElement.inert=false;
+  const eye=doc.querySelector('.eye[data-current="true"]')||doc.querySelector('.eye');
+  const r=eye?.getBoundingClientRect();const x=r?r.left+r.width/2:w/2,y=r?r.top+r.height/2:h/2;
+  await animate({left:w/2,top:h/2,width:cover,height:cover},{left:x,top:y,width:0,height:0},780);
+  iris.hidden=true;document.querySelector('.actions').inert=true;const board=doc.getElementById('board');if(board){board.dataset.pointer='true';board.focus({preventScroll:true})}
+ }catch(error){iris.hidden=true;main.classList.remove('transitioning');travelling=false;console.warn(error);}
+};
+
+const lessMotion=matchMedia('(prefers-reduced-motion:reduce)');
+for(const button of document.querySelectorAll('.actions button')){
+ const layers=[...button.querySelectorAll('.creep-layer')];
+ let progress=0,target=0,frame=0,last=0,over=false,touch=false,timer=0;
+ function draw(){
+  layers.forEach((path,k)=>{
+   let d='M0 -2H240';
+   for(let x=240;x>=0;x-=3){
+    const wave=Math.sin(x*.047+1.2)*8+Math.sin(x*.19)*4+Math.sin(x*.91)*2.7;
+    const fingers=Math.pow((Math.sin(x*.083+2)+1)/2,7)*20;
+    const depth=8+progress*34+wave*(.7+progress*.3)+fingers*(.45+progress*.55);
+    d+='L'+x+' '+Math.max(0,depth).toFixed(2);
+   }
+   path.setAttribute('d',d+'Z');
+  });
+ }
+ function tick(t){const dt=Math.min((t-last)/1000||.016,.05);last=t;progress+=(target-progress)*(1-Math.exp(-dt*(target>progress?4.3:6)));draw();if(Math.abs(target-progress)>.002)frame=requestAnimationFrame(tick);else{progress=target;draw();frame=0;}}
+ function state(name){button.dataset.state=name;target=name==='pressed'?1:name==='contact'?.57:0;if(lessMotion.matches){progress=target;draw();return}if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}}
+ button.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){over=true;state('contact')}});
+ button.addEventListener('pointerleave',()=>{over=false;state('idle')});
+ button.addEventListener('pointerdown',e=>{touch=e.pointerType==='touch';state(touch?'contact':'pressed')});
+ button.addEventListener('pointerup',()=>{if(!touch)state(over?'contact':'idle')});
+ button.addEventListener('pointercancel',()=>{touch=false;over=false;state('idle')});
+ button.addEventListener('focus',()=>{if(button.matches(':focus-visible'))state('contact')});
+ button.addEventListener('blur',()=>{if(!over)state('idle')});
+ const action=button.onclick;
+ button.onclick=e=>{clearTimeout(timer);state('pressed');timer=setTimeout(()=>{action?.call(button,e);touch=false;state(over?'contact':'idle')},lessMotion.matches?0:180)};
+ draw();
+}
+</script></body></html>

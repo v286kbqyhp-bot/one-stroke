@@ -1,0 +1,45 @@
+{
+  "music": {
+    "author": "Kounine",
+    "source": "https://github.com/brunosimon/folio-2025/tree/main/static/sounds/musics",
+    "license": "CC0-1.0",
+    "playlist": [
+      "Baguira.mp3",
+      "Boy.mp3",
+      "Sudo.mp3"
+    ]
+  },
+  "sfx": [
+    {
+      "file": "ui-click.mp3",
+      "original": "mecanism/click.mp3",
+      "use": "UI、解锁"
+    },
+    {
+      "file": "select.mp3",
+      "original": "circuit/checkpoint/Win Score 1.mp3",
+      "use": "可解路径选择；合法但无解的路径保持相同音色、音量，仅播放速率降为 0.985，无低通处理"
+    },
+    {
+      "file": "victory.mp3",
+      "original": "circuit/finish/Big Win Fanfare 2.mp3",
+      "use": "通关"
+    },
+    {
+      "file": "red-cross.wav",
+      "original": "Kenney Interface Sounds/back_001.wav",
+      "license": "CC0-1.0",
+      "use": "红叉拒绝提示"
+    },
+    {
+      "file": "undo-pop.wav",
+      "original": "pop1.wav",
+      "author": "EZduzziteh",
+      "license": "CC0-1.0",
+      "source": "https://opengameart.org/content/pop-sounds-0",
+      "use": "实际退回上一个节点时播放"
+    }
+  ],
+  "upstream_sfx_license": "未查证逐项授权；按用户本地试听选定接入，未发布",
+  "undo": "用户选定 EZduzziteh pop1.wav；回退时播放"
+}

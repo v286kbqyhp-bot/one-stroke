@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-11",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "official_source": "https://kenney.nl/assets/interface-sounds",
+  "download_mirror": "https://github.com/Calinou/kenney-interface-sounds",
+  "mirror_revision": "4596a49eaf5a533948d49a47467f606bcdea70ff",
+  "format_note": "镜像将官方 OGG 转成 WAV；候选保留镜像文件，未再加工",
+  "integrated_into_game": false,
+  "items": [
+    {
+      "id": "01-node-pluck",
+      "original": "pluck_001.wav",
+      "candidate_use": "连线抵达圆点，主候选",
+      "seconds": 0.112,
+      "path": "/Users/a488/Documents/ChatGPT/4h极限一笔画小游戏/artifacts/audio-candidates-20261111/shortlist/01-node-pluck.wav",
+      "status": "按文件类别与时长初筛；未人工听审，待用户试听选择"
+    },
+    {
+      "id": "02-node-drop",
+      "original": "drop_001.wav",
+      "candidate_use": "连线抵达圆点，备选",
+      "seconds": 0.132,
+      "path": "/Users/a488/Documents/ChatGPT/4h极限一笔画小游戏/artifacts/audio-candidates-20261111/shortlist/02-node-drop.wav",
+      "status": "按文件类别与时长初筛；未人工听审，待用户试听选择"
+    },
+    {
+      "id": "03-ui-click",
+      "original": "click_001.wav",
+      "candidate_use": "设置、重玩按钮",
+      "seconds": 0.115,
+      "path": "/Users/a488/Documents/ChatGPT/4h极限一笔画小游戏/artifacts/audio-candidates-20261111/shortlist/03-ui-click.wav",
+      "status": "按文件类别与时长初筛；未人工听审，待用户试听选择"
+    },
+    {
+      "id": "04-lamp-switch",
+      "original": "switch_003.wav",
+      "candidate_use": "灯光开关或转向机关",
+      "seconds": 0.504,
+      "path": "/Users/a488/Documents/ChatGPT/4h极限一笔画小游戏/artifacts/audio-candidates-20261111/shortlist/04-lamp-switch.wav",
+      "status": "按文件类别与时长初筛；未人工听审，待用户试听选择"
+    },
+    {
+      "id": "05-undo",
+      "original": "back_001.wav",
+      "candidate_use": "退回上一个点",
+      "seconds": 0.068,
+      "path": "/Users/a488/Documents/ChatGPT/4h极限一笔画小游戏/artifacts/audio-candidates-20261111/shortlist/05-undo.wav",
+      "status": "按文件类别与时长初筛；未人工听审，待用户试听选择"
+    },
+    {
+      "id": "06-invalid",
+      "original": "error_004.wav",
+      "candidate_use": "尝试非法路线",
+      "seconds": 0.104,
+      "path": "/Users/a488/Documents/ChatGPT/4h极限一笔画小游戏/artifacts/audio-candidates-20261111/shortlist/06-invalid.wav",
+      "status": "按文件类别与时长初筛；未人工听审，待用户试听选择"
+    },
+    {
+      "id": "07-level-complete",
+      "original": "confirmation_001.wav",
+      "candidate_use": "普通关通关",
+      "seconds": 0.295,
+      "path": "/Users/a488/Documents/ChatGPT/4h极限一笔画小游戏/artifacts/audio-candidates-20261111/shortlist/07-level-complete.wav",
+      "status": "按文件类别与时长初筛；未人工听审，待用户试听选择"
+    },
+    {
+      "id": "08-final-complete",
+      "original": "confirmation_002.wav",
+      "candidate_use": "最后一关完成",
+      "seconds": 0.562,
+      "path": "/Users/a488/Documents/ChatGPT/4h极限一笔画小游戏/artifacts/audio-candidates-20261111/shortlist/08-final-complete.wav",
+      "status": "按文件类别与时长初筛；未人工听审，待用户试听选择"
+    }
+  ]
+}

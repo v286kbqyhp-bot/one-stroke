@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#e8a02e"><title>易子钧 · 星途手记</title><meta name="description" content="行走、跳跃与探索：易子钧的游戏策划经历地图。岛屿、工坊与灯塔。"><link rel="icon" href="data:,"><link rel="stylesheet" href="./v3/ui.css?rev=tree9-root-occlusion-20261109"><link rel="stylesheet" href="./v3/startup.css?rev=arrival-recovery-20261105c"><script type="importmap">{"imports":{"three":"./vendor/three183/three.webgpu.js","three/webgpu":"./vendor/three183/three.webgpu.js","three/tsl":"./vendor/three183/three.tsl.js","three/addons/":"./vendor/three183/addons/"}}</script></head><body class="booting">
+<main id="world" tabindex="-1" aria-label="星途手记探索地图" aria-hidden="true"></main><div id="game-ui" inert><div class="shade"></div><div id="labels" aria-hidden="true"></div>
+<header><button id="about" class="identity"><b>✧</b><span>易子钧<small>星途手记 · 新地图 · 试玩版</small></span></button><nav aria-label="探索工具"><button id="view">进入探索</button><button id="map">地图 <kbd>M</kbd></button><button id="journal">经历手记</button><button id="edit-scene" hidden>调整场景</button><button id="pause" aria-label="暂停游戏">暂停</button><button id="sound" aria-label="开启音乐" aria-pressed="false">♫</button></nav></header>
+<aside id="minimap" aria-label="所在位置"></aside><section id="objective"><small id="region">出生岛</small><h1 id="task">湖畔迎宾与休憩</h1><p id="hint">WASD 行走 · Shift 跑步 · E 互动</p><div id="progress"></div><p id="flight-hint">空格跳跃 · X 爆炸 · R 回到安全点</p></section>
+<div id="interact" hidden><span id="prompt"></span><button id="action">互动 <kbd>E</kbd></button></div><div id="toast" role="status" aria-live="polite"></div>
+<div id="carry-ui" hidden><p id="carry-prompt" role="status" aria-live="polite"></p><button id="carry-action" type="button" aria-label="拿起附近道具或踢出" aria-pressed="false">拿起</button></div>
+<footer><button id="credits">幕后与来源 ↗</button><span>WASD 行走 · E 拿起 · 左键踢出 · 空格跳跃 · R 返回</span><button id="blast" aria-label="触发爆炸，体验布娃娃">嘭！ <kbd>X</kbd></button><button id="reset">回到安全点 <kbd>R</kbd></button></footer>
+<div id="touch" aria-label="触屏行走"><div><button data-key="a" aria-label="向左">←</button><button data-key="d" aria-label="向右">→</button></div><div><button data-key="s" aria-label="向后">↓</button><button data-key="w" aria-label="前进">↑</button><button data-key="shift" aria-label="跑步">跑</button><button data-key=" " aria-label="跳跃">跳</button></div></div>
+
+<dialog id="book" aria-label="探索手记"><button class="close" aria-label="关闭手记">×</button><div id="book-content"></div></dialog>
+</div>
+<section id="startup" data-state="loading" aria-label="穿过云层，开始冒险" aria-busy="true">
+ <canvas id="cloud-canvas" aria-hidden="true"></canvas>
+ <div id="startup-white" aria-hidden="true"></div>
+ <p class="startup-identity startup-interface">易子钧<small>星途手记</small></p>
+ <h1 id="startup-title" class="startup-interface">故事从云端<br>开始。</h1>
+ <button id="ignition-button" class="startup-interface" type="button" aria-label="按住左键，加速穿云" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3c1 14 4 18 21 21-17 2-20 6-21 21-2-15-6-19-21-21C18 21 22 17 24 3Z"/><path class="mouse-press" d="M24 14v20M14 24h20"/></svg><span class="startup-button-copy"><span id="startup-control">按住左键</span><strong>加速穿云</strong></span></button>
+ <p id="startup-status" class="startup-interface">岛屿正在准备。</p>
+ <p class="startup-hint startup-interface">松开恢复正常速度 · 也可按住空格<span id="startup-speed">1.0×</span></p>
+ <span id="startup-live" role="status" aria-live="polite"></span>
+</section>
+<script defer src="./vendor/howler.core.min.js"></script><script type="module" src="./v3/startup.js?rev=water-leaves-20261109"></script></body></html>

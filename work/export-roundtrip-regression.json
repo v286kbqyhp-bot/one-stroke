@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "type": "one-line-light-editor",
+  "title": "操作验证 · 顺序与光影",
+  "cols": 8,
+  "rows": 7,
+  "edges": [
+    [
+      "1,1",
+      "2,1"
+    ],
+    [
+      "2,1",
+      "3,1"
+    ],
+    [
+      "3,1",
+      "3,2"
+    ],
+    [
+      "3,2",
+      "3,3"
+    ]
+  ],
+  "active": [
+    "1,1",
+    "2,1",
+    "3,1",
+    "3,2",
+    "3,3"
+  ],
+  "start": "1,1",
+  "repeatNodes": false,
+  "exact": [
+    {
+      "node": "3,1",
+      "order": 3
+    }
+  ],
+  "sequence": [
+    "2,1",
+    "3,2"
+  ],
+  "lamps": [
+    {
+      "id": "lamp-mwb0tme0-tk9b",
+      "name": "灯 1",
+      "direction": 7,
+      "on": true
+    },
+    {
+      "id": "lamp-mwb0tn07-a3se",
+      "name": "灯 2",
+      "direction": 2,
+      "on": true
+    }
+  ],
+  "triggers": {
+    "3,1": {
+      "kind": "rotate",
+      "lampId": "lamp-mwb0tme0-tk9b",
+      "turn": 1,
+      "steps": 1,
+      "once": false
+    },
+    "3,2": {
+      "kind": "toggle",
+      "lampId": "lamp-mwb0tn07-a3se",
+      "turn": 1,
+      "steps": 1,
+      "once": false
+    }
+  }
+}

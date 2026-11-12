@@ -1,0 +1,3 @@
+Source: https://github.com/Calinou/kenney-interface-sounds.git
+Commit: 4596a49eaf5a533948d49a47467f606bcdea70ff
+Vendored asset snapshot; original license files retained.

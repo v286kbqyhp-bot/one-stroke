@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><title>细线头检查</title><style>body{margin:20px;background:#fff;font:16px system-ui}main{display:flex;gap:16px}section{flex:1}svg{width:100%}p{text-align:center}</style><main></main><script type="module">
+import {liveRibbon,ribbon} from '../elastic-geometry.mjs';
+for(const [len,label] of [[45,'拉出'],[80,'继续拉伸'],[110,'靠近目标'],[160,'连接完成']]){const a={x:42,y:70},b={x:42+len,y:70},section=document.createElement('section');section.innerHTML=`<p>${label}</p><svg viewBox="0 0 244 140"><path d="M42 70H202" fill="none" stroke="#b6bbaa"/><path d="${len===160?ribbon(a,b,24):liveRibbon(a,b,24)}" fill="#f7cb39"/><circle cx="42" cy="70" r="32" fill="#f7cb39"/><circle cx="42" cy="70" r="24" fill="#a7c95a"/><circle cx="42" cy="70" r="12" fill="#202820"/><circle cx="202" cy="70" r="32" fill="${len===160?'#f7cb39':'#343c35'}"/></svg>`;document.querySelector('main').append(section);}
+</script>
