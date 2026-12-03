@@ -1,152 +1,177 @@
 # One Stroke · 一笔画
 
-仓库整理入口：[打包清单与运行说明](REPOSITORY.md)。包含游戏、编辑器、素材、发布快照、历史备份与验证记录。下文保留开发期间的原始记录，较早的状态与路径可能已过时；当前部署目录以 `wrangler.jsonc` 为准。
+**A browser puzzle game where the shadows of your path help solve the puzzle.**  
+**一款让路径的影子也参与解谜的浏览器游戏。**
 
-# 一笔画原型
+[Play online / 在线试玩](https://zidyi-one-line.pages.dev/) · [English](#english) · [简体中文](#简体中文)
 
-原生 JavaScript + SVG，无构建依赖。
+## English
 
-本机预览：`python3 -m http.server 4173 --directory public`
+### About the game
 
-桌面在手机外壳内游玩；窄屏和触屏设备无外壳。上滑开始，从左侧黄圆按住画到右侧黑圆；中途松手会清空，成功后可重玩。
+One Stroke is an independent line-drawing puzzle game built with HTML, CSS, JavaScript, and SVG. Connect eye-shaped nodes, operate lights, and use the shadows of your drawn path to cover the board. Rotating or switching a light changes the shadows of the entire existing path, so a move can open one route while blocking another.
 
-Cloudflare 部署配置：`wrangler.jsonc`，静态目录 `public`。账户登录完成后运行 `npx wrangler deploy`。
-官方配置说明：https://developers.cloudflare.com/workers/static-assets/binding/
+The repository contains a playable **15-level campaign**, a desktop level editor, shared puzzle logic, automated tests, and development records. The game runs in a browser without an installation or account.
 
-验证：JavaScript 语法检查通过；Safari 桌面实际验证上滑、连线通关与手机外壳内坐标命中。手机真机与其他系统尚未验收，尚未发布 Cloudflare。
+### How to play
 
-新版锁屏：8:00、SVG 角色壁纸、灵动岛镜头及侧键。相机和手电为视觉图标，不连接真实设备。已目视验证 Safari 新版锁屏及上滑进入；新版通关回归受用户操作中断，未完成。
+1. Open the [live game](https://zidyi-one-line.pages.dev/) and swipe up from the opening screen.
+2. Draw from the current eye to an adjacent node along a valid route. You can also click adjacent eyes or use the arrow keys while the board is focused.
+3. Visit mechanism nodes to rotate a light, point it in a specified direction, or switch it on and off.
+4. Cover **every target line segment** with the union of your drawn path and its current shadows. Any required visit order must also be satisfied.
 
-最新解锁回归：已验证带 unlock-2 版本标记的实际脚本；短滑回弹、完整上滑、转场中间画面、进入后连线通关通过。修复转场结束透明度恢复问题，资源引用加版本号避免旧脚本缓存。移动真机仍待实测。
+A drawn segment cannot be drawn again, and a segment currently occupied by a shadow is blocked for drawing. Nodes can be revisited when the level allows it. Retracing the previous step undoes that move and restores the corresponding light state. Shadows are recalculated when lights change; old shadows do not accumulate.
 
-## 关卡编辑器（2026-11-11）
+### Level editor
 
-编辑器是独立的电脑端实验工作台，入口为 `/editor/`；原游戏仍在 `/`。上文关于手机外壳、上滑开场和首关的说明属于原游戏。
+The desktop editor at `/editor/` provides:
 
-在项目目录启动预览：
+- Route drawing and erasing on a configurable grid, with undo and redo.
+- Start points, visit-order constraints, and manually marked reference solutions.
+- Up to eight lights with eight possible directions, rotation mechanisms, and switches.
+- Immediate playtesting using the same rule engine as the game.
+- Multiple saved levels, independent copies, deletion recovery, and JSON import/export.
+- A local Python server with SQLite storage for drafts and the level library.
+
+The editor checks move legality and completion conditions. It does not guarantee that every custom puzzle is solvable or that a marked reference solution is correct.
+
+### Run locally
+
+Requirements: **Python 3.9+** and a modern browser. No npm installation or frontend build is needed for local play.
 
 ```sh
+git clone https://github.com/v286kbqyhp-bot/one-stroke.git
+cd one-stroke
 python3 -m http.server 4173 --bind 127.0.0.1 --directory public
 ```
 
-然后打开 [关卡编辑器](http://127.0.0.1:4173/editor/)。无需安装依赖或构建。
+Open [the game](http://127.0.0.1:4173/). The editor is also available at [`/editor/`](http://127.0.0.1:4173/editor/) in browser-storage mode.
 
-### 操作方式
+For the editor with **SQLite persistence**, stop the static server first and run:
 
-顶部是四个可随时切换的独立工具，切换时保留已画路线、起点和属性。所有已画路线的点自动参与关卡，无需再筛选哪些点“入场”。
+```sh
+python3 scripts/editor_server.py
+```
 
-- **画路线**：从空白圆点网格开始，行列数可设为 3～20。沿圆点拖动，或依次点击同一行、同一列的两点；长直段自动拆成上下左右相邻的小线段。可随时回到这里补线或擦除。开启“擦除”后，点线段擦除该段；点圆点会删除它相连的路线，并清理因此失去路线的相关节点与属性。撤销可完整恢复。
-- **设起点**：单击路线上的圆点立即设为起点，再点另一个点即可更改。这里所说的“入场点”就是起点。
-- **点属性**：单击路线点后，选择普通点、顺时针、逆时针、指定方向或灯光开关。属性立即显示为点上的 SVG 弧箭头、方向箭头或开关图标。没有灯时，设置机关会自动创建并关联“灯 1”。指定经过序号和先后必经顺序保留在“经过顺序（可选）”折叠项中。
-- **灯光方向**：添加灯，设置初始八方向与开关；也可点画布边缘方位放灯。自动创建的“灯 1”同样可在这里调整。
+Then open [the local editor](http://127.0.0.1:4173/editor/). It saves to `.local-editor/levels.sqlite3`. On macOS, you can instead double-click `启动关卡编辑器.command` to launch the service and open the editor automatically.
 
-“开始试玩”是独立按钮。试玩时点击相邻点、沿路线拖动，或聚焦画布后使用方向键；松手保留进度。“退一步”同时恢复灯光和机关状态，“重新开始”恢复起点及初始灯态。“返回编辑”回到进入试玩前的工具；导入或新建关卡默认回到“画路线”。
+Browser storage belongs to the current browser and origin; the SQLite database belongs to this local checkout. Neither is automatic cross-device sync. Export JSON for portable backups.
 
-起点计为第 1 个经过点；指定序号和必经顺序必须由画笔实际经过，影子不能代替。默认允许再次经过节点；线段始终不能重复手画。已有浏览器关卡、草稿和可恢复的删除记录会一次性开启节点回访；此后单独关闭某关并保存，会保留该选择。
+### Tests and release packaging
 
-编辑时可用 `Ctrl/Cmd + Z` 撤销、`Ctrl/Cmd + Shift + Z` 重做。试玩时 `Backspace` 或撤销键退一步，画布上的 `Escape` 返回进入试玩前的工具。
+The repository documents Node.js 24 for its JavaScript tests:
 
-### 灯光与通关条件
+```sh
+node --test work/*.test.mjs
+```
 
-可放置 0～8 盏灯，每盏灯位于八方向之一。已有手画路径沿光源的反方向平移一格形成影子；多灯覆盖取并集。影子不会继续投影；当前影子覆盖的线段不允许再手画；影子节点可以由其他未占用线段到达或经过。转灯或关灯后，所有旧笔画的影子按当前灯态重新计算，不累积旧影子。
+To rebuild the static release package:
 
-机关控制指定的一盏灯：顺／逆时针相对转动 45°、90°、180°，直接朝向指定八方向，或切换开关；可设为每轮只触发一次。指定方向是绝对定向，例如点上的下箭头会让灯朝下，不是在原方向上再转一次。到达机关点时触发，初始站在起点不触发；允许再次经过节点时，之后绕回起点可以触发起点机关。
+```sh
+python3 scripts/build-release.py
+```
 
-所有已画目标线段被手画线段与当前影子的并集覆盖，且指定序号和必经顺序均已满足时，显示“当前满足通关条件”。覆盖全部圆点不能代替覆盖线段；影子只盖住端点也不算盖住相连的线段。同一段被手画或多盏灯重复覆盖只计一次；偏离目标路线的影子不计。满足后仍可继续合法试走，以验证闭环和机关；后续灯态变化会重新计算当前是否满足条件。编辑器会检查基本规则和每一步是否合法，不会自动判断任意自制关卡是否有解。
+This replaces `dist/` with the game and its required assets and modules. The complete editor interface is excluded. `wrangler.jsonc` serves `dist/`; deployment requires separately configured Cloudflare credentials and Wrangler.
 
-### 保存与 JSON
+### Project map
 
-右侧“我的关卡”列出所有关卡及数量，每关可独立打开和删除：
+| Path | Contents |
+| --- | --- |
+| `public/` | Game source, 15-level campaign, assets, and editor |
+| `public/editor/engine.mjs` | Shared puzzle rules used by the game and editor |
+| `scripts/` | Local editor server and release/asset utilities |
+| `dist/` | Static release snapshot; regenerate from source when needed |
+| `work/` | Tests, level exports, review evidence, and historical tools |
+| `artifacts/`, `.impeccable/`, `archives/` | Asset references, reviews, and development archives |
 
-- **保存为关卡**：将新草稿加入列表。
-- **保存修改**：更新当前关，不影响其他关。
-- **另存为新关**：在当前关后保存独立的新关，保留原关。数字关名按位置连续编号；自定义文字名称仍保留，未改名时加副本后缀。
-- **新建关卡**：先保留当前修改，再立即在当前关之后插入一张空白关卡，沿用当前网格尺寸。例如选中第 1 关新建，新关成为第 2 关，原第 2 关及之后依次顺延。切换关卡也会保留当前修改，编辑撤销历史不会跨关串用。
-- **删除／撤销删除**：可删除任意一关；删除当前关后切到其他关，删空后显示空白网格。撤销删除可连续恢复最近删除的关卡，刷新后仍可恢复。 删除与恢复均按实际位置重新排列数字关名，记录 ID 和关卡内容保持不变。
+See [REPOSITORY.md](REPOSITORY.md) for the detailed inventory and tool limitations. [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md) preserve the evolving design notes, primarily in Chinese; earlier entries may be superseded by later decisions.
 
-草稿和关卡列表保存在当前浏览器，不跨浏览器或设备同步。旧版保存的关卡会继续保留；旧草稿和其关联存档名称不一致时，草稿作为新关草稿保留，避免更新错误存档。浏览器写入失败时不会修改已保存列表或删除记录，会明确提示失败。
+### Status and credits
 
-“导出 JSON”下载当前关卡；“导入”可重新打开本编辑器的 version 1 关卡 JSON（`type: one-line-light-editor`，不超过 1 MB），包括新增的 `kind: 'direction'` 定向机关。旧文件中的 `active` 列表不再能排除已画路线上的点。导入失败会说明原因并保留当前关卡。跨设备使用或长期保留请主动导出文件。
+This is a playable project under development, with mouse, keyboard, and touch input paths. The editor is intended for desktop use. Full physical-device iOS/Android testing and comprehensive cross-browser validation are not claimed.
 
-另已生成单文件 HTML：`/Users/a488/Documents/Codex/2026-11-10/w/outputs/一笔画关卡编辑器.html`。可运行 `python3 work/package-editor.py` 重新打包，脚本将样式和 JavaScript 内联到该文件。**离线双击尚未实测**：内置浏览器安全策略拒绝 `file://`，本机 HTTP 版本的操作验证不代替该项。
+Third-party assets retain their own terms. See [asset attribution](public/assets/ATTRIBUTION.md) and [license files](public/assets/licenses/). The attribution record also identifies AI-generated assets. Public repository access is not a blanket license to reuse every included artwork or reference.
 
-### 当前验证与限制
+The previous README, including chronological implementation and verification notes, remains available in the [development-history snapshot](https://github.com/v286kbqyhp-bot/one-stroke/blob/080a03e7dd0434a8d037b7bd94f7c3e9008ea567/README.md). Its older level counts, paths, and release statements are historical.
 
-本轮使用 Node 24.22.1 运行 `node --test work/editor.test.mjs`，14 项测试通过，包括八方向定向、旧 `active` 不能隐藏路线、导入后试玩返回当前工具，以及真实源函数的保存成功／失败反馈回归。
+## 简体中文
 
-本轮 HTTP 实测从空白画 L 形 5 段、6 点路线，反复更改 B2／E4 起点；为 C2、D2、E2 分别设置顺时针、逆时针和向下属性，自动创建灯 1 并将初始方向改为右。补线、撤销、擦除 C2 后的节点清理及撤销恢复均已验证；试玩出现顺转 45°、逆转 45°、朝下事件并覆盖 6/6 点。保存刷新、JSON 下载导回仍保留起点与三类属性，定向机关退步恢复灯位，独立试玩返回原工具。
+### 游戏介绍
 
-当前属性面板截图为 `.impeccable/review/editor-four-tools.jpg`；修正后画路线工具截图为 `editor-four-tools-fixed.jpg`。旧四步面板截图仅保留为历史证据。此前的键盘试玩、顺序、影子、通关后继续闭环与保存失败反馈记录见 `work/editor-finish-review.md`，不将旧截图当作新版工具验收。
+《一笔画》是一款使用 HTML、CSS、JavaScript 与 SVG 开发的独立光影解谜游戏。连接眼睛形状的节点，经过机关改变灯光，让亲手画出的路径与路径的影子共同覆盖棋盘。转灯或关灯会重新计算整条已有路径的投影：同一个动作可能打开一条路，也可能挡住另一条路。
 
-本轮独立复核对“画路线中的属性图标对比度”和“替换关卡后试玩返回工具”两项修正均判定 resolved、verdict pass，并独立运行 14/14 测试通过，详见 `work/four-tools-review.md`。该 ship 结论仅覆盖这两项修正，不代表全面产品验收。本次交付范围是电脑上的布局编辑与试玩，不包含手机或触屏验收。单文件已按新版重新打包，离线双击仍未实测；尚未发布 Cloudflare，现有 `public` 静态目录配置可容纳 `/editor/`。
+仓库包含可玩的 **15 关流程**、电脑端关卡编辑器、共用规则引擎、自动化测试和开发记录。游戏直接在浏览器运行，无需安装客户端或注册账号。
 
-### 多关管理回归（2026-11-11）
+### 怎样游玩
 
-已在隔离测试数据中创建三关，验证另存不覆盖原关、切换保持各自路线与起点、保存修改、删除后刷新仍保留结果、删除当前关自动切换、连续撤销删除，以及试玩时删除其他关不打断当前路径。当前 19 项规则与存储回归通过；新增测试覆盖旧存储迁移、独立副本、删除/恢复失败不丢数据、跨关撤销隔离和未完成规则草稿保存。新版预览已刷新。
+1. 打开[在线试玩](https://zidyi-one-line.pages.dev/)，从开场画面向上滑动进入。
+2. 从当前眼睛沿有效路线拖向相邻节点；也可点击相邻眼睛，或在棋盘获得焦点后使用方向键。
+3. 经过机关点，使灯旋转、朝向指定方向，或切换开关。
+4. 用**手画路径与当前影子的并集覆盖全部目标线段**，同时满足关卡设置的经过顺序要求。
 
-### 影子阻挡与重叠模式（2026-11-11）
+同一线段不能重复手画；当前被影子覆盖的线段不能再画。关卡允许时可以重复经过节点。沿上一步退回可撤销该步，并恢复相应灯态。灯光变化后会重新计算影子，不累计旧投影。
 
-画布上方提供两个可直接对照的按钮：允许重合（先手画的线段保留，后来的影子线段重合只算一次）与禁止重合（新投影与已手画线段重合时，本步连同机关变化一起退回）。两种模式都禁止重画已有影子线段，允许经过影子节点；切换模式会从起点重新试玩。选择保留在当前关的草稿中，保存关卡时一并保存；旧关不自动补写模式字段，默认允许重合。
+### 关卡编辑器
 
-手画与当前影子合并计算覆盖，补满全部目标线段且既有指定经过规则满足就算通关，不要求全部亲手画。灯变化后重新计算影子，退一步恢复对应判定。此前25项回归记录属于修正线段判定前的版本。实际测试全部使用隔离测试关卡，不删除或改写用户前三关。
+电脑端编辑器位于 `/editor/`，支持：
 
-### 通关改为覆盖全部线段（2026-11-11）
+- 自定义网格、画线、擦除、撤销与重做。
+- 设置起点、经过顺序及手动参考解。
+- 最多八盏灯、八方向、旋转机关与开关。
+- 与正式游戏共用规则引擎的即时试玩。
+- 多关保存、独立副本、删除恢复及 JSON 导入导出。
+- 通过本地 Python 服务，将草稿和关卡库保存到 SQLite 数据库。
 
-按用户更正，进度改为“覆盖 X / Y 段线”，不再按点数判定。新增截图中四边形的回归：D3→E3 后只覆盖上下两段，显示 2/4 而不是通关；两侧仍缺失。现有影子阻挡和两种重叠模式保留，关卡定义和保存格式不变。旧关卡无需迁移或另存，试玩按线段目标判定。
+编辑器检查每步是否合法、当前是否满足通关条件；不会保证任意自制关卡都有解，也不会自动证明手动参考解正确。
 
-### 手动绿色参考解（2026-11-11）
+### 本地运行
 
-在“画路线”中开启“标参考解”，沿圆点绘制绿色路线；也可点击已有线段标绿或取消标记。关闭按钮后继续补普通路线。绿色表示设计者手动指定的候选解，不自动验证正确性或唯一性；仅编辑时显示，试玩仍按全部目标线段与既有规则判定。标记随草稿、保存、另存和 JSON 导入导出保留；撤销可恢复，擦除目标线段时同步移除对应标记。旧关不自动新增 `solutionEdges` 字段，也不重建或改写用户关卡。35 项规则与存储测试通过。
+需要 **Python 3.9+** 和现代浏览器。直接运行游戏不需要安装 npm 依赖或构建前端。
 
-### 第 6～8 关与上滑收尾（2026-11-11）
+```sh
+git clone https://github.com/v286kbqyhp-bot/one-stroke.git
+cd one-stroke
+python3 -m http.server 4173 --bind 127.0.0.1 --directory public
+```
 
-第 6 关通过同一开关先关灯释放路线、再开灯补齐；15 段目标，预设手画 10 段。第 7 关把开关与顺时针 90° 旋转组合：先关灯，在暗处转向，再开灯；16 段目标，预设手画 10 段，移除开关或旋转任一种机关均无法通关。第 8 关按最新要求简化为一盏灯、一个开关和一个顺时针 90° 机关，以 12 段手画覆盖 15 段目标；旋转点重访一次，最后一笔向上；完成后可继续拖动最后一笔进入上滑过渡，也可重新向上拖动、滚动或按方向键 ↑。短拖回弹；重玩、退步或返回编辑可复位。
+打开[游戏](http://127.0.0.1:4173/)；此时也可打开[编辑器](http://127.0.0.1:4173/editor/)，使用浏览器存储。
 
-只有第 8 关设置可选 `outro: "swipe-up"`，编辑器关卡设置中可开关。过渡沿用原 `public/app.js` 的距离／速度阈值与弹簧参数，在试玩画布内上移当前关卡；下一幕留空，完成时派发 `one-line:swipe-up-complete`，detail 提供下一幕容器以便后续接入视频。当前未制作或接入短视频内容。
+需要 **SQLite 数据库保存**时，先停止上述静态服务，再运行：
 
-`public/editor/levels-6-8.json` 可用原“导入”按钮加载：按名称更新 6～8，保留已有记录 ID，缺失时追加；遇到同名歧义或前五关名称冲突会拒绝。前三关及用户第 4、5 关不替换，安装使用原子状态写入。规则与存储测试共 43 项通过（原 35 项与关卡/转场 8 项）。三关已在隔离浏览器实走；短拖回弹、完整上滑、最后一笔连续进入过渡、重玩恢复均已实测。真实关卡列表现为 8 关，前五关可见记录与安装前一致；用户页面停在第 6 关。未导出或备份旧关卡。
+```sh
+python3 scripts/editor_server.py
+```
 
-第七关后续按用户要求改为同一盏灯的开关与顺时针 90° 旋转配合，替代首轮双灯方案。E3 先关灯，C4 在关灯时顺转 90°，重访 E3 开灯；实际试玩达到 16/16，两条等价解均为 10 段手画。只更新用户第 7 关，其余关卡可见记录保持不变；第 8 关上滑设置未改。
+打开[本地编辑器](http://127.0.0.1:4173/editor/)，数据保存在 `.local-editor/levels.sqlite3`。macOS 也可双击仓库中的 `启动关卡编辑器.command`，自动启动服务并打开页面。
 
-第八关按用户后续要求提高到第七关以上：灯 2 先关、灯 1 再关；分别在暗处转灯，先恢复灯 1，再恢复灯 2。四个机关和节点重访均为必要条件，移除任一项都无解。枚举有两条等价解，均为 13 段手画；第七关为 10 段。实际第八关已完成 23/23，并从 E3 经 E2 连续向上拖动进入下一幕；只更新第八关，1～7 可见记录保持不变。
+浏览器存档属于当前浏览器与访问地址，SQLite 数据库属于当前本地项目；二者都不是自动跨设备同步。跨设备迁移及长期备份请导出 JSON。
 
-第八关最新单灯版已替代上一轮双灯版：普通起点 E3，D3 控制开关，D4 每次顺转 90°。关灯后绕回 D4 再转一次，回 D3 开灯，再向上收尾。共有 4 条等价通关走法，均为 12 段手画；移除开关、旋转、第二次旋转或节点重访许可均无解。实际试玩 15/15，并连续接上滑，前七关可见记录未改。
+### 测试与发布打包
 
+项目记录使用 Node.js 24 运行 JavaScript 测试：
 
-## 正式入口八关（2026-11-11）
+```sh
+node --test work/*.test.mjs
+```
 
-根路径现已接入编辑器最终八关。`public/levels.json` 来自 `work/final-levels-1-8.json` 的 `levels` 和 `levelIds`，保留原顺序与定义；不读写编辑器存档。刷新从 8:00 锁屏开始，上滑进入第一关。前七关通关后自动切换，第八关完成后可上滑进入空白下一幕，尚无后续视频。鼠标/触屏从当前眼睛拖线，沿上一段返回可撤销；键盘方向键可沿相邻边走，Escape 重置本关。设置中的音频开关保存偏好，尚无音频素材接入。
+重新生成静态发布包：
 
-`public/game.mjs` 是已确认美术的正式运行层，规则仍直接复用 `editor/engine.mjs`。`game-icons.mjs` 的机关瞳孔形状复用编辑器原图标。预览页保持独立，不代替正式入口。
+```sh
+python3 scripts/build-release.py
+```
 
-## 当前发布流程
+该命令会重建 `dist/`，保留游戏所需素材和模块，排除完整编辑器界面。`wrangler.jsonc` 的静态目录为 `dist/`；网站部署需另行配置 Cloudflare 身份与 Wrangler。
 
-`python3 scripts/build-release.py` 生成 dist，再运行 `npx wrangler deploy`。Worker 名称 zidyi-one-line；排除编辑器界面及视觉候选页，保留游戏所需 engine/swipe/shadow-geometry 模块。前七关按钮推进；第八关感谢结算，按钮复制联系邮箱并显示成功提示。当前发布状态：等待 Cloudflare 登录授权。
+目录职责见上方 [Project map](#project-map)，更详细的清单与工具限制见 [REPOSITORY.md](REPOSITORY.md)。[PRODUCT.md](PRODUCT.md) 与 [DESIGN.md](DESIGN.md) 保留设计演进过程，早期记录应结合后续修订阅读。
 
-2026-11-11 已发布：https://zidyi-one-line.v286kbqyhp.workers.dev 。当前版本 41f67ca7-85e6-4d48-aa6d-de46fe5a22e5。线上验证解锁、首关结算、地图跳第八关、最终复制邮箱成功提示；喷漆字体精简至18KB WOFF2并预加载，最后一次字体更新已通过HTTPS逐字节比对入口和字体文件。最终浏览器复查遇到CDP超时，未重复声称目视验收字体新包。
+### 当前状态与素材来源
 
-2026-11-11 新增独立 Cloudflare Pages：https://zidyi-one-line.pages.dev。通过 Safari 控制台直接上传正式发布包，已验证锁屏、解锁与首关通关。旧站 https://zidyi.pages.dev 保留未覆盖，Workers 地址继续保留。国内无代理网络可达性未独立验证。
+项目已可游玩，仍在开发完善中，包含鼠标、键盘和触屏输入逻辑；编辑器面向电脑使用。目前不宣称已完成 iOS/Android 真机及所有浏览器的全面验收。
 
-## 2026-11-11 手机可读性与音频更新
+第三方素材保留各自许可，详见[素材来源与署名](public/assets/ATTRIBUTION.md)及[许可文件](public/assets/licenses/)。来源记录也标注了 AI 生成素材。仓库公开不代表其中所有美术和参考资料都获得统一的自由复用授权。
 
-棋盘多节点横向范围由 124 增至 192，纵向上限 280；节点、触摸范围及连接线同步调整。锁屏等待图片、字体、关卡、全部音乐和音效完成预加载；失败可点击重试。音频增加 visibilitychange/pageshow/focus 与后续触摸恢复。46 项测试通过，390×844 浏览器布局及线上预加载、解锁、音乐播放状态已核对。真机 iOS/Android 后台恢复未实测。新版已发布到 https://zidyi-one-line.pages.dev，旧 zidyi.pages.dev 未修改。
+原 README 的逐次开发与验证记录保存在[历史快照](https://github.com/v286kbqyhp-bot/one-stroke/blob/080a03e7dd0434a8d037b7bd94f7c3e9008ea567/README.md)中；其中旧关卡数量、路径和发布状态仅作历史记录。
 
-2026-11-11 后续修正：资源加载移到锁屏之前的独立白底页面，设备与锁屏在资源准备好前隐藏并 inert；保留进度和失败重试。投影显示不再依赖已连接第二点，起点与实时拖动弹性线从首笔开始按现有平行光几何投影，随灯态更新。46 项回归测试通过。
+---
 
-2026-11-11：第七关独立放大到280横向跨度，节点直径49、间距70，棋盘中心Y450为侧向太阳让出间距；其余关卡不变。锁屏壁纸手机下移7%、桌面3%，移除模拟Wi-Fi/电量/信号图标。390×844实际预览核对。
-
-2026-11-11 结算节奏：成功后保留棋盘1500ms，再显示结算；角色按中、左、右，以0/.22/.44秒延迟依次上滑，每只.7秒。按钮到1.2秒后启用；减少动态偏好改短淡入。重置/换关沿用nextTimer清理，防止延迟结算串关。已验证本地首关成功后先保留棋盘、随后结算正常显示；Pages发布暂因Mac锁屏受阻。
-
-2026-11-12：交互反馈改动详见 work/eye-feedback-art-handoff.md。血丝留空待美术；当前眼睛12%放大抖动/25%瞳孔放大；短线约束、非法短拉回弹；规则影子双端黑色连接及逆向消退；下一步微睁，左1秒右1.5秒左2秒，平滑闭合。眼睑轮廓与眼白裁切共享同一条连续变形路径，无闭眼硬切。49项测试通过，浏览器拖线/撤回/封路/关灯验证及14次眼睑边缘一致性采样通过。
-
-2026-11-12 最终覆盖上述目光方案：当前出发眼睛和合法前进眼睛直视正前方，忽略指针；上一只撤回眼睛恢复活动，不计入前进提示。点击合法相邻眼睛以240ms圆头线连接，可点击上一眼睛撤回。投影同步当前眼睛尺度；红叉固定在非法眼睛上。所有规则影子覆盖边均生成黑色连接，包含黄色与黑色混合端点。血丝仍待美术，交接见work/eye-feedback-art-handoff.md。
-# 本地关卡编辑器：双击启动与数据库保存
-
-在 Finder 中双击项目根目录的 **`启动关卡编辑器.command`**，会自动启动本地服务并在默认浏览器打开 `http://127.0.0.1:4173/editor/`。启动完成后可以关闭终端窗口；服务独立运行。重复双击会复用已启动的服务，电脑重启后再次双击即可。使用 Python 3.9 或更新版本，无需安装 npm 依赖。
-
-关卡存入项目目录的 **`.local-editor/levels.sqlite3`**（SQLite），包括顺序、稳定 ID、当前草稿与删除恢复记录。数据库位于网页目录之外，不会随正式网页构建发布。首次启动优先迁移当前浏览器原有存档；数据库建立后，更换浏览器仍读取同一份数据库。数据库和浏览器都没有存档时，才从项目中最新的完整关卡导出初始化。
-
-页面显示“草稿和关卡已保存到本地数据库”表示保存成功。画布编辑仍自动保存草稿，“保存修改”更新关卡列表；导入、导出、另存和删除恢复沿用原来的操作。浏览器缓存保留用于迁移和意外关闭时的恢复。多窗口同时保存会检测版本冲突，避免旧页面覆盖新关卡。
-
-启动日志在 `.local-editor/server.log`，进程号在 `.local-editor/server.pid`。数据库目录随项目一起保留；移动项目时应先关闭原服务。程序验证记录见 `work/local-editor-storage-check.json`。
-
+Documentation refreshed / 文档整理：2026-12-03。This bilingual README was prepared with AI assistance from the repository's existing source and records. / 本中英 README 由 AI 辅助依据仓库现有源码与记录整理。
