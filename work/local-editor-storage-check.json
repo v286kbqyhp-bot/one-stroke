@@ -1,0 +1,19 @@
+{
+  "levels": 15,
+  "draftId": "level-mwdalh0f-icea7auu",
+  "deletedRecoveryCount": 10,
+  "snapshotPreservedAcrossRestart": true,
+  "databaseIdentityPreserved": true,
+  "repeatedLaunchReusesProcess": true,
+  "database": " .local-editor/levels.sqlite3",
+  "databaseTests": 5,
+  "editorRegressionTests": 44,
+  "isolatedBrowserChecks": [
+    "create",
+    "save",
+    "reload",
+    "delete",
+    "reload",
+    "restore"
+  ]
+}

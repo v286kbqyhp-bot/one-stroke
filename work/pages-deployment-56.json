@@ -1,0 +1,49 @@
+{
+  "url": "https://zidyi-one-line.pages.dev",
+  "release": "56",
+  "environment": "production",
+  "count": 12,
+  "levelIds": [
+    "level-mwb2c7v6-74bsikmk",
+    "level-mwd49qyp-zjlvcrhy",
+    "level-mwd78nao-8u4sha0g",
+    "level-mwb2dnzi-fod0fc5d",
+    "level-mwd7c0yo-3ivcytm1",
+    "level-mwd7rzb8-5gdc67wl",
+    "level-mwb3r16m-j1sl2d96",
+    "level-mwd85hy5-on81fq7v",
+    "level-mwb2k30b-mk6y5xml",
+    "level-mwb3kqjh-m916heur",
+    "level-mwbgf6ym-o90ndtky",
+    "level-mwbgf6ym-1mqbilyz"
+  ],
+  "checks": [
+    {
+      "file": "index.html",
+      "matches": true
+    },
+    {
+      "file": "app.js",
+      "matches": true
+    },
+    {
+      "file": "game.mjs",
+      "matches": true
+    },
+    {
+      "file": "dungeon-art.mjs",
+      "matches": true
+    },
+    {
+      "file": "levels.json",
+      "matches": true
+    },
+    {
+      "file": "burn-wave.mjs",
+      "matches": true
+    }
+  ],
+  "deploymentId": "0348ba8e-be75-4c03-a718-a92f278d6667",
+  "branch": "main",
+  "runtimeChecks": "All 12 reference routes completed through real keyboard input; levels 1-4 Safari, 5-12 IAB; final settlement verified. Mobile touch not retested."
+}

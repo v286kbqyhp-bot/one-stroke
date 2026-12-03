@@ -1,0 +1,74 @@
+{
+  "level": 4,
+  "discovery": "再次经过 C3，并通过 D2 顺时针旋转 90° 让影子补齐末端岔路",
+  "manualPath": [
+    "B3",
+    "C3",
+    "C2",
+    "D2",
+    "D3",
+    "C3"
+  ],
+  "manualEdges": 5,
+  "shadowOnly": [
+    "C3—C4"
+  ],
+  "steps": [
+    {
+      "node": "C3",
+      "covered": 1,
+      "event": ""
+    },
+    {
+      "node": "C2",
+      "covered": 2,
+      "event": ""
+    },
+    {
+      "node": "D2",
+      "covered": 3,
+      "event": "D2：灯 1顺时针转 90°"
+    },
+    {
+      "node": "D3",
+      "covered": 5,
+      "event": ""
+    },
+    {
+      "node": "C3",
+      "covered": 6,
+      "event": ""
+    }
+  ],
+  "solutions": [
+    [
+      "B3",
+      "C3",
+      "C2",
+      "D2",
+      "D3",
+      "C3"
+    ],
+    [
+      "B3",
+      "C3",
+      "D3",
+      "D2",
+      "C2",
+      "C3"
+    ]
+  ],
+  "withoutRepeatedNodeSolutions": 0,
+  "allSolutionsRepeatC3Twice": true,
+  "allSolutionsTriggerRotation": true,
+  "routeUnchanged": true,
+  "savedRecordId": "level-mwd4epkq-iunv1lmu",
+  "actualSavedDefinitionVerified": true,
+  "otherTenLevelsUnchanged": true,
+  "uiPlayVerified": true,
+  "uiCoverageBeforeReturn": "5/6",
+  "uiCoverageAfterReturn": "6/6",
+  "refreshPersistenceVerified": true,
+  "playScreenshot": "work/level-4-return-and-turn-play.png",
+  "editScreenshot": "work/level-4-return-and-turn-edit.png"
+}

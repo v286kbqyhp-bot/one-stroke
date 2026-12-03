@@ -1,13 +1,16 @@
 {
   "music": {
-    "author": "Kounine",
-    "source": "https://github.com/brunosimon/folio-2025/tree/main/static/sounds/musics",
+    "title": "Dark Shrine Loop",
+    "author": "qubodup (remix of Shrine by yd)",
+    "source": "https://opengameart.org/content/dark-shrine-loop",
     "license": "CC0-1.0",
     "playlist": [
-      "Baguira.mp3",
-      "Boy.mp3",
-      "Sudo.mp3"
-    ]
+      "dark-shrine.ogg"
+    ],
+    "fallback": "dark-shrine.mp3",
+    "loop": true,
+    "selected_by_user": "2026-11-12",
+    "modification": "使用原作者的 OGG 和 MP3 文件，未修改音乐内容"
   },
   "sfx": [
     {

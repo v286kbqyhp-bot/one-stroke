@@ -1,0 +1,15 @@
+{
+  "url": "https://zidyi-one-line.pages.dev",
+  "version": 58,
+  "checkedAt": "2026-11-12T16:15:52.791618",
+  "byteEquality": {
+    "index.html": true,
+    "app.js": true,
+    "crt.mjs": true,
+    "dungeon-art.mjs": true,
+    "game.mjs": true,
+    "levels.json": true
+  },
+  "screenshot": "work/pages-success-58.png",
+  "mobileChromeVerified": false
+}

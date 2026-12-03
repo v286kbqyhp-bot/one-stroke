@@ -3,11 +3,17 @@
 // This is a transparent optical overlay over the live SVG/HTML, not a screen capture.
 export function mountCRT(host){
  const canvas=document.createElement('canvas');canvas.className='crt-screen';canvas.setAttribute('aria-hidden','true');host.append(canvas);
- const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false,depth:false,powerPreference:'low-power'});
+ const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true,depth:false,powerPreference:'low-power'});
  if(!gl){canvas.remove();return {setEnabled(){},destroy(){},supported:false};}
  const vert=`attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
- const frag=`precision mediump float;varying vec2 uv;uniform vec2 resolution;uniform float time;
- float rand(vec2 co){return fract(sin(dot(co,vec2(12.9898,78.233)))*43758.5453);}
+ const frag=`
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 uv;uniform vec2 resolution;uniform float time;
+ float rand(vec2 co){return fract(sin(mod(dot(mod(co,64.),vec2(12.9898,78.233)),6.2831853))*4093.);}
  void main(){
  vec2 pixel=uv*resolution;
  float grain=rand(floor(pixel/1.5)+mod(floor(time*12.),64.));
@@ -16,7 +22,7 @@ export function mountCRT(host){
  float vignette=pow(max(edge.x,edge.y),4.);
  float band=.5+.5*sin(uv.y*8.-time*.32);
  float alpha=.018+scan*.047+grain*.022+vignette*.065+band*.006;
- gl_FragColor=vec4(.19,.13,.035,alpha);
+ gl_FragColor=vec4(vec3(.19,.13,.035)*alpha,alpha);
  }`;
  let program,buffer,frame=0,last=0,enabled=true,lost=false;
  const shaders=[];

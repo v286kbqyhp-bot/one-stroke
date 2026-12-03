@@ -1,0 +1,30 @@
+{
+  "url": "https://zidyi-one-line.v286kbqyhp.workers.dev",
+  "version": "e734c749-5354-4a3e-9294-bbb61e4ebbbf",
+  "checks": [
+    {
+      "file": "index.html",
+      "matches": true
+    },
+    {
+      "file": "app.js",
+      "matches": true
+    },
+    {
+      "file": "game.mjs",
+      "matches": true
+    },
+    {
+      "file": "burn-wave.mjs",
+      "matches": true
+    },
+    {
+      "file": "previews/shadow-geometry.mjs",
+      "matches": true
+    },
+    {
+      "file": "levels.json",
+      "matches": true
+    }
+  ]
+}

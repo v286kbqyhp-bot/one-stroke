@@ -12,7 +12,7 @@ function design(title, names, lamps, triggers, outro, projectionDirections = {},
     const strokes = projectionStrokes[lamp.id] || manual.map((_, i) => i);
     for (const i of strokes) { const translated = manual[i].map(shift); keys.set(edgeKey(...translated),translated); }
   }
-  const level = {...blankLevel(), title, edges:[...keys.values()], active:[...new Set([...keys.values()].flat())], start:path[0], repeatNodes:true, shadowOverlap:'allow', lamps, triggers:Object.fromEntries(Object.entries(triggers).map(([name,trigger])=>[node(name),trigger])), solutionEdges:manual.map(edge=>edgeKey(...edge))};
+  const level = {...blankLevel(), cols:5, rows:5, title, edges:[...keys.values()], active:[...new Set([...keys.values()].flat())], start:path[0], repeatNodes:true, shadowOverlap:'allow', lamps, triggers:Object.fromEntries(Object.entries(triggers).map(([name,trigger])=>[node(name),trigger])), solutionEdges:manual.map(edge=>edgeKey(...edge))};
   level.solutionEdges=[...new Set(level.solutionEdges)].sort();
   if(outro)level.outro=outro;
   return {level,path};
@@ -20,8 +20,8 @@ function design(title, names, lamps, triggers, outro, projectionDirections = {},
 const toggle = lampId => ({kind:'toggle',lampId,turn:1,steps:1,once:false});
 const rotate = lampId => ({kind:'rotate',lampId,turn:1,steps:2,once:false});
 export const designed = [
-  design('6','C2 D2 E2 E3 D3 C3 C4 D4 E4 E3 F3',[{id:'L',name:'灯 1',direction:0,on:true}],{E3:toggle('L')}),
-  design('7','C2 D2 E2 E3 D3 C3 C4 D4 E4 E3 F3',[{id:'L',name:'灯 1',direction:0,on:true}],{E3:toggle('L'),C4:rotate('L')},undefined,{L:2}),
+  design('6','B2 C2 D2 D3 C3 B3 B4 C4 D4 D3 E3',[{id:'L',name:'灯 1',direction:0,on:true}],{D3:toggle('L')}),
+  design('7','B2 C2 D2 D3 C3 B3 B4 C4 D4 D3 E3',[{id:'L',name:'灯 1',direction:0,on:true}],{D3:toggle('L'),B4:rotate('L')},undefined,{L:2}),
   design('8','E3 D3 D4 E4 E5 D5 D4 C4 C3 D3 D2 E2 E1',
     [{id:'L',name:'灯 1',direction:6,on:true}],
     {D3:toggle('L'),D4:rotate('L')},

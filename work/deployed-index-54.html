@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1016">
+<title>一笔画</title><link rel="preload" href="assets/fonts/win-titles.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=restore-projection-35">
+</head>
+<body class="loading">
+<section id="loading-screen" aria-label="资源加载" aria-busy="true"><button id="startup" type="button" disabled aria-live="polite">加载资源…</button></section>
+<div id="device" inert><i class="side-key action-key"></i><i class="side-key volume-up"></i><i class="side-key volume-down"></i><i class="side-key power-key"></i><div id="screen"><div id="island" aria-hidden="true"><span class="lens"></span></div><main id="game" aria-label="一笔画" inert><div id="play-page">
+<svg id="board" viewBox="0 0 393 790" preserveAspectRatio="none" tabindex="0" role="group" aria-label="一笔画关卡"></svg>
+<button id="settings" aria-label="设置"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M237.94,107.21a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A111.92,111.92,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.63a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z"/></svg></button><button class="reset" id="reset" aria-label="重置本关"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg></button><button id="map-open" type="button" aria-label="地图"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M231.38,46.54a12,12,0,0,0-10.29-2.18L161.4,59.28l-60-30a12,12,0,0,0-8.28-.91l-64,16A12,12,0,0,0,20,56V200a12,12,0,0,0,14.91,11.64L94.6,196.72l60,30a12,12,0,0,0,8.28.91l64-16A12,12,0,0,0,236,200V56A12,12,0,0,0,231.38,46.54ZM108,59.42l40,20V196.58l-40-20Zm-64,6,40-10V174.63l-40,10ZM212,190.63l-40,10V81.37l40-10Z"/></svg></button><button id="outro-prompt" hidden aria-label="向上滑进入下一幕"><span></span></button></div>
+<section id="next-scene" hidden inert tabindex="-1" aria-label="下一幕" aria-hidden="true"></section>
+<p id="accessible" class="sr-only" aria-live="polite"></p></main>
+
+</div></div>
+<dialog id="panel" aria-labelledby="settings-title"><button id="close" class="dialog-close" aria-label="关闭设置">×</button><h2 id="settings-title">设置</h2><label>音效<input id="sound" type="checkbox" checked aria-label="音效"></label><label>音乐<input id="music" type="checkbox" checked aria-label="音乐"></label><button id="restart" type="button">从头再来</button></dialog>
+<dialog id="map-panel" aria-labelledby="map-title"><button id="map-close" class="dialog-close" aria-label="关闭地图">×</button><h2 id="map-title">地图</h2><nav id="level-list" aria-label="选择关卡"></nav></dialog>
+<script type="module" src="app.js?v=shadow-eye-54"></script>
+</body></html>

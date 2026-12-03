@@ -1,0 +1,79 @@
+{
+  "verifiedAt": "2026-11-12T06:37:25.790127+00:00",
+  "count": 11,
+  "recordIdsPreserved": true,
+  "definitionsUnchangedExceptTitle": true,
+  "draftUnchangedExceptTitle": true,
+  "mapping": [
+    {
+      "id": "level-mwb2c7v6-74bsikmk",
+      "before": "1",
+      "after": "1",
+      "segments": 2
+    },
+    {
+      "id": "level-mwd49qyp-zjlvcrhy",
+      "before": "1.1",
+      "after": "2",
+      "segments": 3
+    },
+    {
+      "id": "level-mwd4afyp-cyn2q88z",
+      "before": "2.5",
+      "after": "3",
+      "segments": 6
+    },
+    {
+      "id": "level-mwd4epkq-iunv1lmu",
+      "before": "2.6",
+      "after": "4",
+      "segments": 6
+    },
+    {
+      "id": "level-mwb2cuz4-xedoa2j6",
+      "before": "2",
+      "after": "5",
+      "segments": 4
+    },
+    {
+      "id": "level-mwb2dnzi-fod0fc5d",
+      "before": "3",
+      "after": "6",
+      "segments": 10
+    },
+    {
+      "id": "level-mwb2k30b-mk6y5xml",
+      "before": "4",
+      "after": "7",
+      "segments": 11
+    },
+    {
+      "id": "level-mwb3kqjh-m916heur",
+      "before": "5",
+      "after": "8",
+      "segments": 12
+    },
+    {
+      "id": "level-mwb3r16m-j1sl2d96",
+      "before": "6",
+      "after": "9",
+      "segments": 15
+    },
+    {
+      "id": "level-mwbgf6ym-o90ndtky",
+      "before": "7",
+      "after": "10",
+      "segments": 16
+    },
+    {
+      "id": "level-mwbgf6ym-1mqbilyz",
+      "before": "8",
+      "after": "11",
+      "segments": 15
+    }
+  ],
+  "uiInsertionVerified": true,
+  "refreshPersistenceVerified": true,
+  "testsPassed": 51,
+  "screenshot": "work/editor-level-order-20261112.png"
+}

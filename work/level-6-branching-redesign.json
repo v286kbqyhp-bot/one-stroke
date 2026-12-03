@@ -1,0 +1,179 @@
+{
+  "level": {
+    "version": 1,
+    "type": "one-line-light-editor",
+    "title": "6",
+    "cols": 5,
+    "rows": 5,
+    "edges": [
+      [
+        "1,1",
+        "2,1"
+      ],
+      [
+        "2,1",
+        "3,1"
+      ],
+      [
+        "3,1",
+        "3,2"
+      ],
+      [
+        "2,2",
+        "3,2"
+      ],
+      [
+        "1,2",
+        "2,2"
+      ],
+      [
+        "1,2",
+        "1,3"
+      ],
+      [
+        "1,3",
+        "2,3"
+      ],
+      [
+        "2,1",
+        "2,2"
+      ],
+      [
+        "0,2",
+        "1,2"
+      ],
+      [
+        "0,2",
+        "0,3"
+      ],
+      [
+        "0,3",
+        "1,3"
+      ]
+    ],
+    "active": [
+      "1,1",
+      "2,1",
+      "3,1",
+      "3,2",
+      "2,2",
+      "1,2",
+      "1,3",
+      "2,3",
+      "0,2",
+      "0,3"
+    ],
+    "start": "1,1",
+    "repeatNodes": true,
+    "exact": [],
+    "sequence": [],
+    "lamps": [
+      {
+        "id": "lamp-mwd84ip7-i2xo",
+        "name": "灯 1",
+        "direction": 2,
+        "on": true
+      }
+    ],
+    "triggers": {
+      "3,1": {
+        "kind": "toggle",
+        "lampId": "lamp-mwd84ip7-i2xo",
+        "turn": 1,
+        "steps": 1,
+        "once": false
+      },
+      "1,3": {
+        "kind": "toggle",
+        "lampId": "lamp-mwd84ip7-i2xo",
+        "turn": 1,
+        "steps": 1,
+        "once": false
+      }
+    },
+    "solutionEdges": [
+      "1,1|2,1",
+      "1,2|1,3",
+      "1,2|2,2",
+      "1,3|2,3",
+      "2,1|3,1",
+      "2,2|3,2",
+      "3,1|3,2"
+    ]
+  },
+  "recordId": "level-mwd7rzb8-5gdc67wl",
+  "before": {
+    "targets": 7,
+    "decisionPoints": 1
+  },
+  "after": {
+    "targets": 11,
+    "nodes": 10,
+    "wins": 1,
+    "failures": 7,
+    "states": 25,
+    "paths": [
+      {
+        "path": [
+          "B2",
+          "C2",
+          "D2",
+          "D3",
+          "C3",
+          "B3",
+          "B4",
+          "C4"
+        ],
+        "events": [
+          "D2：灯 1关灯",
+          "B4：灯 1开灯"
+        ],
+        "hand": 7,
+        "decisions": [
+          {
+            "at": "C2",
+            "options": [
+              "D2",
+              "C3"
+            ],
+            "chosen": "D2"
+          },
+          {
+            "at": "C3",
+            "options": [
+              "B3",
+              "C2"
+            ],
+            "chosen": "B3"
+          },
+          {
+            "at": "B3",
+            "options": [
+              "B4",
+              "A3"
+            ],
+            "chosen": "B4"
+          },
+          {
+            "at": "B4",
+            "options": [
+              "C4",
+              "A4"
+            ],
+            "chosen": "C4"
+          }
+        ]
+      }
+    ]
+  },
+  "otherElevenLevelsUnchanged": true,
+  "bothSwitchesIndividuallyRequired": true,
+  "actualUIPlayVerified": true,
+  "independentQAPage": true,
+  "lastChoiceBeforeMove": "9/11",
+  "wrongLeftTurn": "10/11 and trapped by a shadow segment",
+  "correctRightTurn": "11/11",
+  "mainPageLeftAvailableForUser": true,
+  "screenshot": "work/level-6-branching-win.png",
+  "wrongTurnScreenshot": "work/level-6-branching-wrong-turn.png"
+}

@@ -1,0 +1,21 @@
+{
+  "levelCount": 11,
+  "allSavedLevelsAllowRepeatedNodes": true,
+  "updatedLevels": [
+    1,
+    2,
+    4,
+    5
+  ],
+  "orderAndIdsUnchanged": true,
+  "savedDefinitionsUnchangedExceptRepeatNodes": true,
+  "draftLayoutPreserved": true,
+  "concurrentDraftEditsRetained": [
+    "start",
+    "lamps"
+  ],
+  "newLevelDefaultVerified": true,
+  "reloadVerified": true,
+  "testsPassed": 52,
+  "screenshot": "work/editor-default-node-revisit-20261112.png"
+}

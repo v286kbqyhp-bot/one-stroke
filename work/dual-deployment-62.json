@@ -1,0 +1,20 @@
+{
+  "version": 62,
+  "levels": 15,
+  "workersVersion": "9c63b3a0-54a9-4804-a867-b7da14c8ad43",
+  "pagesChecks": {
+    "index.html": true,
+    "app.js": true,
+    "game.mjs": true,
+    "eye-peek.mjs": true,
+    "levels.json": true,
+    "audio.mjs": true
+  },
+  "workersChecks": [
+    "index.html",
+    "app.js",
+    "game.mjs",
+    "levels.json"
+  ],
+  "androidTouchIssue": "unresolved"
+}

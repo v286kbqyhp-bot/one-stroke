@@ -1,0 +1,86 @@
+{
+  "levels": [
+    {
+      "level": 6,
+      "id": "level-mwd7rzb8-5gdc67wl",
+      "targets": 11,
+      "hand": 7,
+      "shadowOnly": [
+        "C2—C3",
+        "A3—B3",
+        "A3—A4",
+        "A4—B4"
+      ],
+      "referencePath": [
+        "B2",
+        "C2",
+        "D2",
+        "D3",
+        "C3",
+        "B3",
+        "B4",
+        "C4"
+      ],
+      "events": [
+        "D2：灯 1关灯",
+        "B4：灯 1开灯"
+      ],
+      "allWinningPathsUseBothSwitches": true,
+      "winningPaths": 1,
+      "withoutEitherSwitch": [
+        0,
+        0
+      ],
+      "actualUIPlayVerified": true,
+      "screenshot": "work/level-6-branching-win.png",
+      "decisionPoints": 4
+    },
+    {
+      "level": 7,
+      "id": "level-mwd85hy5-on81fq7v",
+      "targets": 11,
+      "hand": 9,
+      "shadowOnly": [
+        "D2—E2",
+        "D3—E3"
+      ],
+      "referencePath": [
+        "B2",
+        "C2",
+        "D2",
+        "D3",
+        "C3",
+        "B3",
+        "B4",
+        "C4",
+        "D4",
+        "D3"
+      ],
+      "events": [
+        "D3：灯 1开灯",
+        "B4：灯 1关灯",
+        "D3：灯 1开灯"
+      ],
+      "allWinningPathsUseBothSwitches": true,
+      "winningPaths": 2,
+      "withoutEitherSwitch": [
+        0,
+        0
+      ],
+      "actualUIPlayVerified": true,
+      "screenshot": "work/two-switch-level-7-play.png"
+    }
+  ],
+  "libraryCount": 12,
+  "originalSixthIdRetained": true,
+  "existingOtherTenLevelsUnchanged": true,
+  "oldSeventhAndLaterShiftedByOne": true,
+  "refreshPersistenceVerified": true,
+  "latestSixRedesign": {
+    "previousDecisionPoints": 1,
+    "newDecisionPoints": 4,
+    "wrongLastTurnCoverage": "10/11",
+    "correctLastTurnCoverage": "11/11",
+    "otherElevenLevelsUnchanged": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "version": 60,
+  "workersVersion": "41a43dc4-2d09-47fe-9fc1-7f4aa3870966",
+  "bgm": "Dark Shrine Loop",
+  "levels": 14,
+  "checks": {
+    "https://zidyi-one-line.pages.dev": {
+      "index.html": "adb48874a84260b3a120526c9a7c5f372794225f02755168c9c7ce61573fa2b3",
+      "app.js": "81c92f577a6693b6d1ca15ad3e30d2b5e1fb3a6695a36a71e537f1db48c78e7b",
+      "game.mjs": "36224f2e85465881c7c7a3b6fa51bddf2fc524d1cf07069b1fc32e7183ec8eca",
+      "eye-peek.mjs": "c1d2f333259a727928c9c5a8b52f689611d29dde41fe2fa7962c0469995d38e3",
+      "audio.mjs": "f54e18bd2496532d128cd57429ab62bc3c8b275ea6fbe379bc9648daca19810c",
+      "crt.mjs": "92adc4b5df7f1bd6a1ac76f4172bb6da93e3b88414d2a53734d2549b89d21234",
+      "levels.json": "a5bb7b6b022ffed271d002787b088ca1d1ae55ddeda7b56ab2ba45a7c6a3f2dd",
+      "assets/audio/dark-shrine.ogg": "9580618dc851f70c3a11b5ff87672867de44cd38b35dabf926d6befde20e78d0",
+      "assets/audio/dark-shrine.mp3": "2c4279f16ac57f3ca80592944af4e93aa2a35ad68f5e2dbc98ddf331d74b23ce"
+    },
+    "https://zidyi-one-line.v286kbqyhp.workers.dev": {
+      "index.html": "adb48874a84260b3a120526c9a7c5f372794225f02755168c9c7ce61573fa2b3",
+      "app.js": "81c92f577a6693b6d1ca15ad3e30d2b5e1fb3a6695a36a71e537f1db48c78e7b",
+      "game.mjs": "36224f2e85465881c7c7a3b6fa51bddf2fc524d1cf07069b1fc32e7183ec8eca",
+      "eye-peek.mjs": "c1d2f333259a727928c9c5a8b52f689611d29dde41fe2fa7962c0469995d38e3",
+      "audio.mjs": "f54e18bd2496532d128cd57429ab62bc3c8b275ea6fbe379bc9648daca19810c",
+      "crt.mjs": "92adc4b5df7f1bd6a1ac76f4172bb6da93e3b88414d2a53734d2549b89d21234",
+      "levels.json": "a5bb7b6b022ffed271d002787b088ca1d1ae55ddeda7b56ab2ba45a7c6a3f2dd",
+      "assets/audio/dark-shrine.ogg": "9580618dc851f70c3a11b5ff87672867de44cd38b35dabf926d6befde20e78d0",
+      "assets/audio/dark-shrine.mp3": "2c4279f16ac57f3ca80592944af4e93aa2a35ad68f5e2dbc98ddf331d74b23ce"
+    }
+  }
+}

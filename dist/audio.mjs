@@ -5,7 +5,9 @@ export function createGameAudio({sound=true,music=true}={}){
  const buffers=new Map(),voices=new Set(),tracks=new Map();let preloadTask=null;
  const report=state=>document.documentElement.dataset.musicState=state;
  const bgm=new Audio();bgm.preload='auto';bgm.volume=.23;bgm.setAttribute('playsinline','');
- const playlist=['Baguira.mp3','Boy.mp3','Sudo.mp3'];
+ // Prefer the original Vorbis loop; retain MP3 compatibility for older Safari.
+ const playlist=[bgm.canPlayType('audio/ogg; codecs="vorbis"')?'dark-shrine.ogg':'dark-shrine.mp3'];
+ bgm.loop=true;
  function load(file){
   if(!buffers.has(file))buffers.set(file,fetch(new URL(file,root),{signal:AbortSignal.timeout(90000)}).then(r=>{if(!r.ok)throw new Error(`Audio ${r.status}`);return r.arrayBuffer();}).then(data=>context.decodeAudioData(data)).catch(error=>{buffers.delete(file);throw error;}));
   return buffers.get(file);
@@ -72,5 +74,5 @@ export function createGameAudio({sound=true,music=true}={}){
  document.addEventListener('touchend',restore,{capture:true,passive:true});
  document.addEventListener('pointerup',restore,{capture:true,passive:true});
  document.addEventListener('keydown',restore,{capture:true});
- return {unlock,preload,play,setSound,setMusic};
+ return {unlock,preload,play,setSound,setMusic,preloadAssetCount:new Set(Object.values(cues)).size+playlist.length};
 }

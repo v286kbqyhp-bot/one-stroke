@@ -1,5 +1,6 @@
-import { DIRECTIONS, point, idAt, label, edgeKey, clone, blankLevel, allRouteNodes, playableEdges, normalizeLevel, normalizeLevelPack, mergeLevelPack, mergeLibraryExport, validateForPlay, createRun, advance, coverage, setSolutionEdges } from './engine.mjs?v=grid-10';
+import { DIRECTIONS, point, idAt, label, edgeKey, clone, blankLevel, allRouteNodes, playableEdges, normalizeLevel, normalizeLevelPack, mergeLevelPack, mergeLibraryExport, isLevelNumber, renumberLibrary, alignLevelNumber, validateForPlay, createRun, advance, coverage, setSolutionEdges } from './engine.mjs?v=revisit-13';
 import { createSwipeOutro } from './swipe.mjs?v=outro-9';
+import { openEditorStorage } from './storage.mjs?v=sqlite-1';
 
 const $ = id => document.getElementById(id);
 const board = $('editor-board');
@@ -14,9 +15,11 @@ let lastEditorTool = 1;
 let stage = 1, selected = null, anchor = null, erase = false, markingSolution = false, run = null;
 let playHistory = [], pointerId = null, dragSeen = new Set(), lastDragNode = null;
 let storageTimer = 0, selectedLamp = null;
+let revisitMigrationNeeded = false;
+document.body.inert = true;
+const persistence = await openEditorStorage({ stateKey: STATE_KEY, prefix: storagePrefix, blank: blankLevel() });
 try {
-  let stored = null;
-  try { stored = JSON.parse(localStorage.getItem(STATE_KEY)); } catch { /* Fall back to the old draft and library. */ }
+  const stored = persistence.initial;
   const isCurrent = stored?.version === 2 && Array.isArray(stored.library);
   const draft = isCurrent ? stored.draft : JSON.parse(localStorage.getItem(DRAFT_KEY));
   if (draft?.level) { level = normalizeLevel(draft.level, { allowIncomplete: true }); currentId = draft.id || null; }
@@ -26,20 +29,27 @@ try {
   if (isCurrent && Array.isArray(stored.deleted)) deletedLevels = stored.deleted.filter(item => validRecord(item.record) && Number.isInteger(item.index) && item.index >= 0);
   const currentRecord = library.find(item => item.id === currentId);
   if (!currentRecord || (!isCurrent && level.title !== currentRecord.level.title)) currentId = null;
+  if ((stored?.revisitDefaultsVersion ?? 0) < 1 && (draft?.level || library.length || deletedLevels.length)) {
+    // Apply the new default once; later explicit per-level choices remain intact.
+    level.repeatNodes = true;
+    for (const record of library) record.level.repeatNodes = true;
+    for (const entry of deletedLevels) entry.record.level.repeatNodes = true;
+    revisitMigrationNeeded = true;
+  }
 } catch { /* A fresh blank editor remains usable when stored data is unavailable. */ }
 
 function status(message, kind = '') { $('status').textContent = message; $('status').className = `status ${kind}`; }
 function stateSnapshot(nextLibrary = library, nextId = currentId, nextLevel = level, nextDeleted = deletedLevels) {
-  return { version: 2, draft: { level: nextLevel, id: nextId }, library: nextLibrary, deleted: nextDeleted };
+  return { version: 2, revisitDefaultsVersion: 1, draft: { level: alignLevelNumber(nextLevel, nextId, nextLibrary), id: nextId }, library: nextLibrary, deleted: nextDeleted };
 }
-function writeSnapshot(snapshot) {
+async function writeSnapshot(snapshot) {
   try {
-    // One atomic write keeps the library, draft and recoverable deletions together.
-    localStorage.setItem(STATE_KEY, JSON.stringify(snapshot));
-    $('save-state').textContent = '草稿已自动保存到当前浏览器。';
+    $('save-state').textContent = '正在保存…';
+    await persistence.save(snapshot);
+    $('save-state').textContent = persistence.mode === 'database' ? '草稿和关卡已保存到本地数据库。' : '草稿已自动保存到当前浏览器。';
     return true;
-  } catch {
-    $('save-state').textContent = '浏览器无法保存草稿，请用“导出 JSON”保留关卡。';
+  } catch (error) {
+    $('save-state').textContent = `保存失败：${error.message} 当前内容可用“导出 JSON”保留。`;
     return false;
   }
 }
@@ -48,6 +58,15 @@ function store() {
   return writeSnapshot(stateSnapshot());
 }
 function persist() { clearTimeout(storageTimer); storageTimer = setTimeout(store, 180); }
+// Freeze input during an explicit save/switch so another click cannot act on a different level.
+async function storageAction(action) {
+  if (document.body.inert) return;
+  const focused = document.activeElement;
+  document.body.inert = true;
+  try { await action(); }
+  catch (error) { status(`操作失败：${error.message}`, 'error'); }
+  finally { document.body.inert = false; if (focused?.isConnected) focused.focus({ preventScroll: true }); }
+}
 function cleanup() {
   setSolutionEdges(level, []);
   level.active = [...new Set([...level.active, ...allRouteNodes(level)])];
@@ -243,10 +262,10 @@ function renderLibrary() {
     const title = document.createElement('span'); title.className = 'saved-level-title'; title.textContent = record.level.title || '未命名关卡'; title.title = title.textContent;
     const meta = document.createElement('span'); meta.className = 'saved-level-meta';
     meta.textContent = `第 ${position + 1} 关 · ${record.level.active.length} 点 · ${record.level.edges.length} 段${record.id === currentId ? ' · 当前' : ''}`;
-    open.append(title, meta); open.addEventListener('click', () => openSavedLevel(record.id));
+    open.append(title, meta); open.addEventListener('click', () => storageAction(() => openSavedLevel(record.id)));
     const remove = document.createElement('button'); remove.className = 'level-delete'; remove.textContent = '删除';
     remove.setAttribute('aria-label', `删除第 ${position + 1} 关：${record.level.title}`);
-    remove.addEventListener('click', () => deleteSavedLevel(record.id));
+    remove.addEventListener('click', () => storageAction(() => deleteSavedLevel(record.id)));
     row.append(open, remove); list.append(row);
   });
 }
@@ -315,6 +334,7 @@ function renderPlay() {
   }) : [emptyRow('本关没有灯光。')]));
 }
 function render() {
+  level = alignLevelNumber(level, currentId, library);
   const titles = ['', '画出可走的路线', '点一个圆点作为起点', '点选圆点，设置它的属性', '设置灯光的初始方向', '试试这张图怎么玩'];
   const helps = ['', '沿圆点拖动，也可点击两点画直线。随时回来补线或擦除多余路线。', '单击路线上的点设为起点；换一个点，再单击一次即可。', '顺时针、逆时针和定向属性会直接显示对应箭头图标。', '点击画布周围的八个方位放灯，或在右侧调整已有灯。', '手画与当前影子合并覆盖全部目标线段才通关；可以经过影子节点，不能重画已有影子线段。'];
   $('stage-title').textContent = titles[stage]; $('stage-help').textContent = helps[stage];
@@ -585,22 +605,25 @@ function availableTitle(base) {
   while (names.has(candidate)) { const suffix = `（${number++}）`; candidate = base.slice(0, 80 - suffix.length) + suffix; }
   return candidate;
 }
-function persistCurrentLevel(asNew, announce) {
+async function persistCurrentLevel(asNew, announce) {
   let definition;
   try { definition = normalizeLevel(level, { allowIncomplete: true }); }
   catch (error) { status(`暂时不能保存：${error.message} 当前内容仍在页面中。`, 'error'); return false; }
-  const index = asNew ? -1 : library.findIndex(item => item.id === currentId);
+  const selectedIndex = library.findIndex(item => item.id === currentId);
+  const index = asNew ? -1 : selectedIndex;
+  const position = index >= 0 ? index : selectedIndex >= 0 ? selectedIndex + 1 : library.length;
   const id = index >= 0 ? currentId : nextLevelId();
   if (index < 0) {
     const base = (definition.title || '未命名关卡').trim() || '未命名关卡';
     const original = library.find(item => item.id === currentId);
-    definition.title = availableTitle(asNew && original?.level.title === base ? `${base.slice(0, 76)}（副本）` : base);
+    definition.title = isLevelNumber(base) || base === '未命名关卡' ? String(position + 1) : availableTitle(asNew && original?.level.title === base ? `${base.slice(0, 76)}（副本）` : base);
   }
-  const record = { id, level: clone(definition) }, nextLibrary = [...library];
-  if (index < 0) nextLibrary.push(record); else nextLibrary[index] = record;
+  const record = { id, level: clone(definition) }, records = [...library];
+  if (index < 0) records.splice(position, 0, record); else records[index] = record;
+  const nextLibrary = renumberLibrary(records); definition = clone(nextLibrary[position].level);
   clearTimeout(storageTimer);
-  if (!writeSnapshot(stateSnapshot(nextLibrary, id, definition))) {
-    status('浏览器无法保存，原关卡没有被覆盖；当前内容请导出 JSON 备份。', 'error'); return false;
+  if (!await writeSnapshot(stateSnapshot(nextLibrary, id, definition))) {
+    status('保存失败，当前内容请导出 JSON 保留。', 'error'); return false;
   }
   library = nextLibrary; currentId = id; level = definition; render();
   if (announce) status(index < 0 ? `已保存新关“${definition.title}”，共 ${library.length} 关。原有关卡保留。` : `已保存“${definition.title}”的修改，共 ${library.length} 关。`, 'success');
@@ -612,51 +635,68 @@ function saveLevel(announce = true) {
 function saveLevelAsNew() {
   return persistCurrentLevel(true, true);
 }
+async function createLevelAfterCurrent() {
+  try {
+    const records = [...library];
+    let index = records.findIndex(record => record.id === currentId);
+    if (index >= 0) records[index] = { id: currentId, level: normalizeLevel(level, { allowIncomplete: true }) };
+    else if (level.edges.length || level.active.length || level.lamps.length || level.title !== '未命名关卡') {
+      records.push({ id: nextLevelId(), level: normalizeLevel(level, { allowIncomplete: true }) }); index = records.length - 1;
+    }
+    const position = index >= 0 ? index + 1 : records.length, id = nextLevelId();
+    const next = { ...blankLevel(), cols: level.cols, rows: level.rows, title: String(position + 1) };
+    records.splice(position, 0, { id, level: next });
+    const nextLibrary = renumberLibrary(records), nextLevel = clone(nextLibrary[position].level);
+    clearTimeout(storageTimer);
+    if (!await writeSnapshot(stateSnapshot(nextLibrary, id, nextLevel))) throw new Error('无法保存新关卡。');
+    library = nextLibrary; replaceLevel(nextLevel, id);
+    status(`已新建第 ${position + 1} 关，后续关卡编号已顺延，共 ${library.length} 关。`, 'success');
+    return true;
+  } catch (error) { status(`新建失败：${error.message}`, 'error'); return false; }
+}
 function hasCurrentWork() {
   return Boolean(currentId || level.edges.length || level.active.length || level.lamps.length || level.title !== '未命名关卡' || level.cols !== 8 || level.rows !== 7);
 }
-function openSavedLevel(id) {
+async function openSavedLevel(id) {
   const record = library.find(item => item.id === id); if (!record || id === currentId) return;
-  if (hasCurrentWork() && !saveLevel(false)) return;
+  if (hasCurrentWork() && !await saveLevel(false)) return;
   replaceLevel(normalizeLevel(record.level, { allowIncomplete: true }), record.id);
   status(`已打开“${level.title}”。切换前的修改已保留。`);
 }
-function deleteSavedLevel(id) {
+async function deleteSavedLevel(id) {
   const index = library.findIndex(record => record.id === id); if (index < 0) return;
   const current = id === currentId, removed = clone(library[index]);
   if (current) removed.level = clone(level);
-  const nextLibrary = library.filter(record => record.id !== id);
+  const nextLibrary = renumberLibrary(library.filter(record => record.id !== id));
   const nextDeleted = [...deletedLevels, { record: removed, index }];
   const adjacent = current ? nextLibrary[Math.min(index, nextLibrary.length - 1)] : null;
   const nextId = current ? adjacent?.id || null : currentId;
-  const nextLevel = current ? adjacent ? normalizeLevel(adjacent.level, { allowIncomplete: true }) : blankLevel() : level;
+  const nextLevel = current ? adjacent ? normalizeLevel(adjacent.level, { allowIncomplete: true }) : blankLevel() : alignLevelNumber(level, currentId, nextLibrary);
   clearTimeout(storageTimer);
-  if (!writeSnapshot(stateSnapshot(nextLibrary, nextId, nextLevel, nextDeleted))) {
-    status('删除失败：浏览器无法保存变更，关卡保持原样。请先导出 JSON。', 'error'); return;
+  if (!await writeSnapshot(stateSnapshot(nextLibrary, nextId, nextLevel, nextDeleted))) {
+    status('删除失败：无法保存变更。请先导出 JSON。', 'error'); return;
   }
   library = nextLibrary; deletedLevels = nextDeleted;
-  if (current) replaceLevel(nextLevel, nextId); else render();
+  if (current) replaceLevel(nextLevel, nextId); else { level = nextLevel; render(); }
   status(`已删除“${removed.level.title}”，剩 ${library.length} 关。可点“撤销删除”恢复。`);
 }
-function restoreDeletedLevel() {
+async function restoreDeletedLevel() {
   const entry = deletedLevels.at(-1); if (!entry) return;
   if (library.some(record => record.id === entry.record.id)) { status('这关已经在列表里，无需重复恢复。'); return; }
-  const nextLibrary = [...library]; nextLibrary.splice(Math.min(entry.index, nextLibrary.length), 0, clone(entry.record));
+  const records = [...library]; records.splice(Math.min(entry.index, records.length), 0, clone(entry.record));
+  const nextLibrary = renumberLibrary(records), nextLevel = alignLevelNumber(level, currentId, nextLibrary);
   const nextDeleted = deletedLevels.slice(0, -1);
   clearTimeout(storageTimer);
-  if (!writeSnapshot(stateSnapshot(nextLibrary, currentId, level, nextDeleted))) {
-    status('恢复失败：浏览器无法保存变更，删除记录仍保留。', 'error'); return;
+  if (!await writeSnapshot(stateSnapshot(nextLibrary, currentId, nextLevel, nextDeleted))) {
+    status('恢复失败：无法保存变更。', 'error'); return;
   }
-  library = nextLibrary; deletedLevels = nextDeleted; render();
+  library = nextLibrary; deletedLevels = nextDeleted; level = nextLevel; render();
   status(`已恢复“${entry.record.level.title}”，共 ${library.length} 关。`, 'success');
 }
-$('save-level').addEventListener('click', () => saveLevel());
-$('save-as-new').addEventListener('click', saveLevelAsNew);
-$('restore-deleted').addEventListener('click', restoreDeletedLevel);
-$('new-level').addEventListener('click', () => {
-  if (hasCurrentWork() && !saveLevel(false)) return;
-  replaceLevel(blankLevel()); status('已新建空白网格。原关卡保留在“已保存的关卡”里。');
-});
+$('save-level').addEventListener('click', () => storageAction(() => saveLevel()));
+$('save-as-new').addEventListener('click', () => storageAction(saveLevelAsNew));
+$('restore-deleted').addEventListener('click', () => storageAction(restoreDeletedLevel));
+$('new-level').addEventListener('click', () => storageAction(createLevelAfterCurrent));
 $('export-level').addEventListener('click', () => {
   try {
     const normalized = normalizeLevel(level);
@@ -692,7 +732,7 @@ $('export-library').addEventListener('click', () => {
   } catch (error) { status(`暂时不能导出：${error.message}`, 'error'); }
 });
 $('import-level').addEventListener('click', () => $('import-file').click());
-$('import-file').addEventListener('change', async () => {
+$('import-file').addEventListener('change', () => storageAction(async () => {
   const file = $('import-file').files[0]; if (!file) return;
   try {
     if (file.size > 1024 * 1024) throw new Error('文件超过 1 MB，请选择关卡 JSON。');
@@ -700,29 +740,38 @@ $('import-file').addEventListener('change', async () => {
     if (parsed.type === 'one-line-light-library') {
       const imported = mergeLibraryExport(library, parsed);
       clearTimeout(storageTimer);
-      if (!writeSnapshot(stateSnapshot(imported.library, imported.draft.id, imported.draft.level))) throw new Error('浏览器无法保存全部关卡。');
+      if (!await writeSnapshot(stateSnapshot(imported.library, imported.draft.id, imported.draft.level))) throw new Error('无法保存全部关卡。');
       library = imported.library; replaceLevel(imported.draft.level, imported.draft.id);
       status(`已导入 ${parsed.levels.length} 个关卡和当前草稿，共 ${library.length} 关。`, 'success');
       $('import-file').value = ''; return;
     }
     if (parsed.type === 'one-line-light-pack') {
       const pack = normalizeLevelPack(parsed);
-      if (hasCurrentWork() && !saveLevel(false)) { $('import-file').value = ''; return; }
+      if (hasCurrentWork() && !await saveLevel(false)) { $('import-file').value = ''; return; }
       const nextLibrary = mergeLevelPack(library, pack, nextLevelId);
       const target = nextLibrary.find(record => record.level.title === '6');
-      if (!writeSnapshot(stateSnapshot(nextLibrary, target.id, target.level))) throw new Error('浏览器无法保存关卡包。');
+      if (!await writeSnapshot(stateSnapshot(nextLibrary, target.id, target.level))) throw new Error('无法保存关卡包。');
       library = nextLibrary; replaceLevel(clone(target.level), target.id);
       status('已装入第 6～8 关，其他关卡保持原样。', 'success');
       $('import-file').value = ''; return;
     }
     const next = normalizeLevel(parsed);
-    if (hasCurrentWork() && !saveLevel(false)) { $('import-file').value = ''; return; }
+    if (hasCurrentWork() && !await saveLevel(false)) { $('import-file').value = ''; return; }
     replaceLevel(next); status(`已导入“${level.title}”，可以继续调整。`, 'success');
   } catch (error) { status(`导入失败：${error.message} 当前关卡保持原样。`, 'error'); }
   $('import-file').value = '';
-});
-window.addEventListener('beforeunload', store);
+}));
+window.addEventListener('beforeunload', () => persistence.remember(stateSnapshot()));
+window.addEventListener('pagehide', () => persistence.flush(stateSnapshot()));
 window.addEventListener('blur', cancelPointer);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelPointer(); store(); } });
 render();
-if (level.edges.length || level.active.length) status('已恢复上次的草稿。可以继续编辑或进入试玩。');
+if (revisitMigrationNeeded) {
+  const saved = await store();
+  status(saved ? '现有关卡已允许再次经过节点，线段仍不能重复手画。' : '节点回访规则已更新，但保存失败，请导出 JSON。', saved ? 'success' : 'error');
+} else if (level.edges.length || level.active.length) status('已恢复上次的草稿。可以继续编辑或进入试玩。');
+if (persistence.error) {
+  $('save-state').textContent = `本地数据库暂不可用：${persistence.error.message}`;
+  status(persistence.error.message, 'error');
+} else $('save-state').textContent = persistence.mode === 'database' ? '草稿和关卡已保存到本地数据库。' : '草稿自动保存在当前浏览器。';
+document.body.inert = false;

@@ -9,9 +9,15 @@ export const idAt = (x, y) => `${x},${y}`;
 export const label = id => { const [x, y] = point(id); return `${String.fromCharCode(65 + x)}${y + 1}`; };
 export const edgeKey = (a, b) => [a, b].sort().join('|');
 export const clone = value => JSON.parse(JSON.stringify(value));
-export const blankLevel = () => ({ version: 1, type: 'one-line-light-editor', title: '未命名关卡', cols: 8, rows: 7, edges: [], active: [], start: null, repeatNodes: false, exact: [], sequence: [], lamps: [], triggers: {} });
+export const blankLevel = () => ({ version: 1, type: 'one-line-light-editor', title: '未命名关卡', cols: 8, rows: 7, edges: [], active: [], start: null, repeatNodes: true, exact: [], sequence: [], lamps: [], triggers: {} });
 export const allRouteNodes = level => [...new Set(level.edges.flat())];
 export const playableEdges = level => { const active = new Set(level.active); return level.edges.filter(([a, b]) => active.has(a) && active.has(b)); };
+export const isLevelNumber = title => /^\d+(?:\.\d+)?$/.test(String(title).trim());
+export const alignLevelNumber = (level, id, library) => {
+  const index = library.findIndex(record => record.id === id);
+  return index >= 0 && isLevelNumber(level.title) ? { ...level, title: String(index + 1) } : level;
+};
+export const renumberLibrary = library => library.map((record, index) => isLevelNumber(record.level.title) ? { ...record, level: { ...record.level, title: String(index + 1) } } : record);
 
 export function setSolutionEdges(level, keys, marked = true) {
   const routes = new Set(level.edges.map(edge => edgeKey(...edge)));
@@ -58,7 +64,7 @@ export function normalizeLevel(input, { allowIncomplete = false } = {}) {
   level.active = [...new Set([...nodes(input.active, '关卡点'), ...allRouteNodes(level)])];
   if (input.start !== null && !validNode(input.start)) throw new Error('起点位置无效。');
   level.start = input.start;
-  level.repeatNodes = Boolean(input.repeatNodes);
+  level.repeatNodes = input.repeatNodes === undefined ? true : Boolean(input.repeatNodes);
   if (input.outro !== undefined) {
     if (input.outro !== 'swipe-up') throw new Error('收尾方式无效。');
     level.outro = input.outro;
@@ -104,6 +110,7 @@ export function normalizeLevelPack(input) {
 }
 
 export function mergeLevelPack(library, input, makeId) {
+  if (library.length > 8) throw new Error('关卡顺序已调整，请使用“全部关卡”文件导入，避免覆盖其他关卡。');
   const pack = normalizeLevelPack(input), next = [...library];
   for (const level of pack.levels) {
     const matches = next.map((record, index) => record.level.title === level.title ? index : -1).filter(index => index >= 0);
@@ -112,6 +119,18 @@ export function mergeLevelPack(library, input, makeId) {
     else next.push({ id: makeId(), level: clone(level) });
   }
   return next;
+}
+
+export function mergeLibraryExport(library, input) {
+  if (!input || input.type !== 'one-line-light-library' || input.version !== 1 || !Array.isArray(input.levels) || !Array.isArray(input.levelIds) || input.levels.length !== input.levelIds.length || input.levels.length > 1000) throw new Error('全部关卡文件的列表或版本无效。');
+  const ids = input.levelIds;
+  if (ids.some(id => typeof id !== 'string' || !id.length || id.length > 200) || new Set(ids).size !== ids.length) throw new Error('关卡 ID 不能为空或重复。');
+  const imported = input.levels.map((value, index) => ({ id: ids[index], level: normalizeLevel(value, { allowIncomplete: true }) }));
+  const records = new Map(imported.map(record => [record.id, record]));
+  const next = renumberLibrary([...imported, ...library.filter(record => !records.has(record.id))]);
+  if (!input.draft || (input.draft.id !== null && !records.has(input.draft.id))) throw new Error('草稿关联的关卡无效。');
+  const draft = { id: input.draft.id, level: alignLevelNumber(normalizeLevel(input.draft.level, { allowIncomplete: true }), input.draft.id, next) };
+  return { library: next, draft };
 }
 
 export function validateForPlay(level) {

@@ -8,9 +8,8 @@ export function iconPaths(trigger) {
     const x = ux * 8, y = uy * 8;
     return `<path d="M${-ux * 8} ${-uy * 8}L${x} ${y}M${x - ux * 4 - uy * 3} ${y - uy * 4 + ux * 3}L${x} ${y}L${x - ux * 4 + uy * 3} ${y - uy * 4 - ux * 3}"/>`;
   }
-  const start = -140 * Math.PI / 180, end = 140 * Math.PI / 180, r = 8;
-  const sx = r * Math.cos(start), sy = r * Math.sin(start), x = r * Math.cos(end), y = r * Math.sin(end);
-  const tx = -Math.sin(end), ty = Math.cos(end), nx = Math.cos(end), ny = Math.sin(end);
-  const path = `<path d="M${sx} ${sy}A8 8 0 1 1 ${x} ${y}M${x - tx * 4 + nx * 3} ${y - ty * 4 + ny * 3}L${x} ${y}L${x - tx * 4 - nx * 3} ${y - ty * 4 - ny * 3}"/>`;
-  return trigger.turn === -1 ? `<g transform="scale(-1 1)">${path}</g>` : path;
+  // Reuse the already-approved Phosphor ArrowCounterClockwise bold reset asset (MIT).
+  // Mirror the complete silhouette for clockwise; do not rebuild its arrowhead.
+  const mirror=trigger.turn === -1 ? 1 : -1;
+  return `<g transform="scale(${mirror} 1)"><g transform="scale(.085) translate(-128 -128)" fill="#202621" stroke="none"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></g></g>`;
 }

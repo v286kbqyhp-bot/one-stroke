@@ -1,0 +1,384 @@
+{
+  "source": "/Users/a488/Downloads/一笔画全部关卡 (24).json",
+  "exportedAt": "2026-11-12T08:31:10.890Z",
+  "count": 13,
+  "allSolvable": false,
+  "levels": [
+    {
+      "number": 1,
+      "id": "level-mwb2c7v6-74bsikmk",
+      "issues": null,
+      "states": 3,
+      "wins": 1,
+      "referencePathIds": [
+        "1,2",
+        "2,2",
+        "3,2"
+      ],
+      "referencePathLabels": [
+        "B3",
+        "C3",
+        "D3"
+      ],
+      "nodeCount": 3,
+      "edgeCount": 2,
+      "lampCount": 1
+    },
+    {
+      "number": 2,
+      "id": "level-mwdacovk-05a6j80v",
+      "issues": null,
+      "states": 5,
+      "wins": 1,
+      "referencePathIds": [
+        "1,1",
+        "2,1",
+        "3,1",
+        "3,2",
+        "2,2"
+      ],
+      "referencePathLabels": [
+        "B2",
+        "C2",
+        "D2",
+        "D3",
+        "C3"
+      ],
+      "nodeCount": 5,
+      "edgeCount": 4,
+      "lampCount": 0
+    },
+    {
+      "number": 3,
+      "id": "level-mwd49qyp-zjlvcrhy",
+      "issues": "无解",
+      "states": 5,
+      "wins": 0,
+      "nodeCount": 5,
+      "edgeCount": 5,
+      "lampCount": 1
+    },
+    {
+      "number": 4,
+      "id": "level-mwd78nao-8u4sha0g",
+      "issues": null,
+      "states": 14,
+      "wins": 2,
+      "referencePathIds": [
+        "1,2",
+        "2,2",
+        "3,2",
+        "3,1",
+        "2,1",
+        "2,2",
+        "2,3"
+      ],
+      "referencePathLabels": [
+        "B3",
+        "C3",
+        "D3",
+        "D2",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "nodeCount": 7,
+      "edgeCount": 7,
+      "lampCount": 1
+    },
+    {
+      "number": 5,
+      "id": "level-mwb2dnzi-fod0fc5d",
+      "issues": null,
+      "states": 22,
+      "wins": 1,
+      "referencePathIds": [
+        "3,3",
+        "4,3",
+        "4,2",
+        "4,1",
+        "3,1",
+        "2,1",
+        "2,2",
+        "2,3"
+      ],
+      "referencePathLabels": [
+        "D4",
+        "E4",
+        "E3",
+        "E2",
+        "D2",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "nodeCount": 10,
+      "edgeCount": 10,
+      "lampCount": 1
+    },
+    {
+      "number": 6,
+      "id": "level-mwd7c0yo-3ivcytm1",
+      "issues": null,
+      "states": 8,
+      "wins": 1,
+      "referencePathIds": [
+        "1,2",
+        "2,2",
+        "2,1",
+        "3,1",
+        "3,2",
+        "2,2",
+        "2,3"
+      ],
+      "referencePathLabels": [
+        "B3",
+        "C3",
+        "C2",
+        "D2",
+        "D3",
+        "C3",
+        "C4"
+      ],
+      "nodeCount": 6,
+      "edgeCount": 6,
+      "lampCount": 2
+    },
+    {
+      "number": 7,
+      "id": "level-mwd7rzb8-5gdc67wl",
+      "issues": null,
+      "states": 25,
+      "wins": 1,
+      "referencePathIds": [
+        "1,1",
+        "2,1",
+        "3,1",
+        "3,2",
+        "2,2",
+        "1,2",
+        "1,3",
+        "2,3"
+      ],
+      "referencePathLabels": [
+        "B2",
+        "C2",
+        "D2",
+        "D3",
+        "C3",
+        "B3",
+        "B4",
+        "C4"
+      ],
+      "nodeCount": 10,
+      "edgeCount": 11,
+      "lampCount": 1
+    },
+    {
+      "number": 8,
+      "id": "level-mwb3r16m-j1sl2d96",
+      "issues": null,
+      "states": 50,
+      "wins": 4,
+      "referencePathIds": [
+        "1,1",
+        "2,1",
+        "3,1",
+        "3,2",
+        "2,2",
+        "1,2",
+        "1,3",
+        "2,3",
+        "3,3",
+        "3,2",
+        "4,2"
+      ],
+      "referencePathLabels": [
+        "B2",
+        "C2",
+        "D2",
+        "D3",
+        "C3",
+        "B3",
+        "B4",
+        "C4",
+        "D4",
+        "D3",
+        "E3"
+      ],
+      "nodeCount": 14,
+      "edgeCount": 15,
+      "lampCount": 1
+    },
+    {
+      "number": 9,
+      "id": "level-mwd85hy5-on81fq7v",
+      "issues": null,
+      "states": 18,
+      "wins": 2,
+      "referencePathIds": [
+        "1,1",
+        "2,1",
+        "3,1",
+        "3,2",
+        "2,2",
+        "1,2",
+        "1,3",
+        "2,3",
+        "3,3",
+        "3,2"
+      ],
+      "referencePathLabels": [
+        "B2",
+        "C2",
+        "D2",
+        "D3",
+        "C3",
+        "B3",
+        "B4",
+        "C4",
+        "D4",
+        "D3"
+      ],
+      "nodeCount": 11,
+      "edgeCount": 11,
+      "lampCount": 1
+    },
+    {
+      "number": 10,
+      "id": "level-mwb2k30b-mk6y5xml",
+      "issues": null,
+      "states": 19,
+      "wins": 1,
+      "referencePathIds": [
+        "2,1",
+        "3,1",
+        "4,1",
+        "4,2",
+        "3,2",
+        "3,1",
+        "3,0"
+      ],
+      "referencePathLabels": [
+        "C2",
+        "D2",
+        "E2",
+        "E3",
+        "D3",
+        "D2",
+        "D1"
+      ],
+      "nodeCount": 10,
+      "edgeCount": 11,
+      "lampCount": 1
+    },
+    {
+      "number": 11,
+      "id": "level-mwb3kqjh-m916heur",
+      "issues": null,
+      "states": 40,
+      "wins": 2,
+      "referencePathIds": [
+        "2,3",
+        "3,3",
+        "4,3",
+        "4,2",
+        "3,2",
+        "3,3",
+        "3,4",
+        "2,4",
+        "1,4"
+      ],
+      "referencePathLabels": [
+        "C4",
+        "D4",
+        "E4",
+        "E3",
+        "D3",
+        "D4",
+        "D5",
+        "C5",
+        "B5"
+      ],
+      "nodeCount": 11,
+      "edgeCount": 12,
+      "lampCount": 1
+    },
+    {
+      "number": 12,
+      "id": "level-mwbgf6ym-o90ndtky",
+      "issues": null,
+      "states": 114,
+      "wins": 2,
+      "referencePathIds": [
+        "1,1",
+        "2,1",
+        "3,1",
+        "3,2",
+        "2,2",
+        "1,2",
+        "1,3",
+        "2,3",
+        "3,3",
+        "3,2",
+        "4,2"
+      ],
+      "referencePathLabels": [
+        "B2",
+        "C2",
+        "D2",
+        "D3",
+        "C3",
+        "B3",
+        "B4",
+        "C4",
+        "D4",
+        "D3",
+        "E3"
+      ],
+      "nodeCount": 13,
+      "edgeCount": 16,
+      "lampCount": 1
+    },
+    {
+      "number": 13,
+      "id": "level-mwbgf6ym-1mqbilyz",
+      "issues": null,
+      "states": 112,
+      "wins": 4,
+      "referencePathIds": [
+        "4,2",
+        "3,2",
+        "3,3",
+        "4,3",
+        "4,4",
+        "3,4",
+        "3,3",
+        "2,3",
+        "2,2",
+        "3,2",
+        "3,1",
+        "4,1",
+        "4,0"
+      ],
+      "referencePathLabels": [
+        "E3",
+        "D3",
+        "D4",
+        "E4",
+        "E5",
+        "D5",
+        "D4",
+        "C4",
+        "C3",
+        "D3",
+        "D2",
+        "E2",
+        "E1"
+      ],
+      "nodeCount": 13,
+      "edgeCount": 15,
+      "lampCount": 1
+    }
+  ]
+}

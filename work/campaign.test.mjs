@@ -17,12 +17,12 @@ test('level six needs to turn the light off and back on, rather than accumulatin
   const level=designed[0].level;
   const solved=solveDesign(level);assert.equal(solved.wins.length,4);
   for(const run of solved.wins){assert.equal(run.events.length,2);assert.match(run.events[0],/关灯/);assert.match(run.events[1],/开灯/);}
-  const once=structuredClone(level);once.triggers['4,2'].once=true;
+  const once=structuredClone(level);once.triggers['3,2'].once=true;
   assert.equal(solveDesign(once).wins.length,0);
   let run=createRun(level);for(const next of designed[0].path.slice(1,4))run=advance(level,run,next).state;
   assert.equal(run.lamps[0].on,false);const relit=structuredClone(run);relit.lamps[0].on=true;
-  assert.equal(advance(level,relit,'3,2').ok,false);
-  assert.equal(advance(level,run,'3,2').ok,true);
+  assert.equal(advance(level,relit,'2,2').ok,false);
+  assert.equal(advance(level,run,'2,2').ok,true);
 });
 test('level seven combines switching with a necessary clockwise 90-degree turn while the light is off',()=>{
   const {level,path}=designed[1], solved=solveDesign(level);assert.equal(solved.wins.length,2);

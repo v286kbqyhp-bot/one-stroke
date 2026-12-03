@@ -1,0 +1,22 @@
+{
+  "orderByOriginalNumber": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    7,
+    8,
+    9,
+    11,
+    12
+  ],
+  "oldSeventhUnchangedAndNowEighth": true,
+  "oldTenthNowSeventh": true,
+  "allTwelveContentsAndIdsPreserved": true,
+  "draftPreserved": true,
+  "refreshVerified": true,
+  "screenshot": "work/editor-move-10-after-6-20261112.png"
+}

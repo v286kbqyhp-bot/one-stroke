@@ -1,0 +1,28 @@
+{
+  "movedId": "level-mwd4epkq-iunv1lmu",
+  "originalPosition": 4,
+  "newPosition": 6,
+  "anchorOriginalPosition": 6,
+  "unchangedContents": true,
+  "draftPreserved": true,
+  "selectedBefore": 6,
+  "selectedAfter": 5,
+  "draftMatchesSaved": true,
+  "orderByOriginalNumber": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    4,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "savedAndReadBack": true,
+  "refreshVerified": true,
+  "levelCount": 11,
+  "screenshot": "work/editor-moved-fourth-after-sixth-20261112.png"
+}

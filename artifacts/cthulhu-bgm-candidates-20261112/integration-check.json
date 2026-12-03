@@ -1,0 +1,20 @@
+[
+  {
+    "viewport": "desktop",
+    "format": "OGG",
+    "naturalLoop": true,
+    "loadProgress100": true,
+    "musicToggle": true,
+    "effectsIndependent": true,
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "format": "MP3 fallback (Chrome emulation)",
+    "naturalLoop": true,
+    "loadProgress100": true,
+    "musicToggle": true,
+    "effectsIndependent": true,
+    "errors": []
+  }
+]

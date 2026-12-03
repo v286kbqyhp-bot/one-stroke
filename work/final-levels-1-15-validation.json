@@ -1,0 +1,717 @@
+{
+  "source": "/Users/a488/Downloads/一笔画全部关卡 (26).json",
+  "exportedAt": "2026-11-12T09:06:06.347Z",
+  "sha256": "fdc122643da058c9f3a19a80a0c067b4a0155b33e316fb0f334000151850b67f",
+  "count": 15,
+  "draft": {
+    "id": "level-mwb2k30b-mk6y5xml",
+    "savedOrder": 12,
+    "matchesSaved": true,
+    "level": {
+      "version": 1,
+      "type": "one-line-light-editor",
+      "title": "12",
+      "cols": 5,
+      "rows": 5,
+      "edges": [
+        [
+          "3,1",
+          "3,2"
+        ],
+        [
+          "3,2",
+          "4,2"
+        ],
+        [
+          "4,1",
+          "4,2"
+        ],
+        [
+          "3,1",
+          "4,1"
+        ],
+        [
+          "3,0",
+          "3,1"
+        ],
+        [
+          "2,1",
+          "3,1"
+        ],
+        [
+          "1,2",
+          "2,2"
+        ],
+        [
+          "2,2",
+          "3,2"
+        ],
+        [
+          "3,2",
+          "3,3"
+        ],
+        [
+          "2,3",
+          "3,3"
+        ],
+        [
+          "2,2",
+          "2,3"
+        ]
+      ],
+      "active": [
+        "3,1",
+        "3,2",
+        "4,2",
+        "4,1",
+        "3,0",
+        "2,1",
+        "1,2",
+        "2,2",
+        "3,3",
+        "2,3"
+      ],
+      "start": "2,1",
+      "repeatNodes": true,
+      "exact": [],
+      "sequence": [],
+      "lamps": [
+        {
+          "id": "lamp-mwbftshw-qmdm",
+          "name": "灯 1",
+          "direction": 7,
+          "on": true
+        }
+      ],
+      "triggers": {
+        "4,1": {
+          "kind": "rotate",
+          "lampId": "lamp-mwbftshw-qmdm",
+          "turn": 1,
+          "steps": 2,
+          "once": false
+        }
+      },
+      "solutionEdges": [
+        "2,1|3,1",
+        "3,0|3,1",
+        "3,1|3,2",
+        "3,1|4,1",
+        "3,2|4,2",
+        "4,1|4,2"
+      ]
+    }
+  },
+  "allSolvable": true,
+  "differences": [
+    {
+      "number": 7,
+      "id": "level-mwdbgxen-h9q3u24s",
+      "added": true,
+      "level": {
+        "version": 1,
+        "type": "one-line-light-editor",
+        "title": "7",
+        "cols": 5,
+        "rows": 5,
+        "edges": [
+          [
+            "1,0",
+            "1,1"
+          ],
+          [
+            "1,1",
+            "2,1"
+          ],
+          [
+            "2,1",
+            "2,2"
+          ],
+          [
+            "1,2",
+            "2,2"
+          ],
+          [
+            "1,2",
+            "1,3"
+          ],
+          [
+            "1,3",
+            "2,3"
+          ]
+        ],
+        "active": [
+          "1,0",
+          "1,1",
+          "2,1",
+          "2,2",
+          "1,2",
+          "1,3",
+          "2,3"
+        ],
+        "start": "1,0",
+        "repeatNodes": true,
+        "exact": [],
+        "sequence": [],
+        "lamps": [
+          {
+            "id": "lamp-mwdbhcfe-mq7i",
+            "name": "灯 1",
+            "direction": 7,
+            "on": true
+          }
+        ],
+        "triggers": {
+          "2,1": {
+            "kind": "toggle",
+            "lampId": "lamp-mwdbhcfe-mq7i",
+            "turn": 1,
+            "steps": 1,
+            "once": false
+          }
+        }
+      }
+    }
+  ],
+  "levels": [
+    {
+      "number": 1,
+      "id": "level-mwb2c7v6-74bsikmk",
+      "errors": [],
+      "states": 3,
+      "wins": 1,
+      "referencePathIds": [
+        "1,2",
+        "2,2",
+        "3,2"
+      ],
+      "referencePathLabels": [
+        "B3",
+        "C3",
+        "D3"
+      ],
+      "nodeCount": 3,
+      "edgeCount": 2,
+      "lamps": [
+        {
+          "id": "lamp-mwb1u24i-pev3",
+          "name": "灯 2",
+          "direction": 7,
+          "on": true
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "id": "level-mwdacovk-05a6j80v",
+      "errors": [],
+      "states": 5,
+      "wins": 1,
+      "referencePathIds": [
+        "1,1",
+        "2,1",
+        "3,1",
+        "3,2",
+        "2,2"
+      ],
+      "referencePathLabels": [
+        "B2",
+        "C2",
+        "D2",
+        "D3",
+        "C3"
+      ],
+      "nodeCount": 5,
+      "edgeCount": 4,
+      "lamps": []
+    },
+    {
+      "number": 3,
+      "id": "level-mwdalh0f-icea7auu",
+      "errors": [],
+      "states": 4,
+      "wins": 1,
+      "referencePathIds": [
+        "1,1",
+        "2,1",
+        "3,1",
+        "3,2"
+      ],
+      "referencePathLabels": [
+        "B2",
+        "C2",
+        "D2",
+        "D3"
+      ],
+      "nodeCount": 5,
+      "edgeCount": 4,
+      "lamps": [
+        {
+          "id": "lamp-mwdalby0-4r29",
+          "name": "灯 1",
+          "direction": 7,
+          "on": true
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "id": "level-mwd49qyp-zjlvcrhy",
+      "errors": [],
+      "states": 10,
+      "wins": 2,
+      "referencePathIds": [
+        "1,1",
+        "2,1",
+        "3,1",
+        "3,2",
+        "2,2",
+        "2,1"
+      ],
+      "referencePathLabels": [
+        "B2",
+        "C2",
+        "D2",
+        "D3",
+        "C3",
+        "C2"
+      ],
+      "nodeCount": 5,
+      "edgeCount": 5,
+      "lamps": []
+    },
+    {
+      "number": 5,
+      "id": "level-mwd78nao-8u4sha0g",
+      "errors": [],
+      "states": 14,
+      "wins": 2,
+      "referencePathIds": [
+        "1,2",
+        "2,2",
+        "3,2",
+        "3,1",
+        "2,1",
+        "2,2",
+        "2,3"
+      ],
+      "referencePathLabels": [
+        "B3",
+        "C3",
+        "D3",
+        "D2",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "nodeCount": 7,
+      "edgeCount": 7,
+      "lamps": [
+        {
+          "id": "lamp-mwdak1mw-hdix",
+          "name": "灯 1",
+          "direction": 7,
+          "on": true
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "id": "level-mwb2dnzi-fod0fc5d",
+      "errors": [],
+      "states": 22,
+      "wins": 1,
+      "referencePathIds": [
+        "3,3",
+        "4,3",
+        "4,2",
+        "4,1",
+        "3,1",
+        "2,1",
+        "2,2",
+        "2,3"
+      ],
+      "referencePathLabels": [
+        "D4",
+        "E4",
+        "E3",
+        "E2",
+        "D2",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "nodeCount": 10,
+      "edgeCount": 10,
+      "lamps": [
+        {
+          "id": "lamp-mwb1u24i-pev3",
+          "name": "灯 2",
+          "direction": 7,
+          "on": true
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "id": "level-mwdbgxen-h9q3u24s",
+      "errors": [],
+      "states": 7,
+      "wins": 1,
+      "referencePathIds": [
+        "1,0",
+        "1,1",
+        "2,1",
+        "2,2",
+        "1,2",
+        "1,3",
+        "2,3"
+      ],
+      "referencePathLabels": [
+        "B1",
+        "B2",
+        "C2",
+        "C3",
+        "B3",
+        "B4",
+        "C4"
+      ],
+      "nodeCount": 7,
+      "edgeCount": 6,
+      "lamps": [
+        {
+          "id": "lamp-mwdbhcfe-mq7i",
+          "name": "灯 1",
+          "direction": 7,
+          "on": true
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "id": "level-mwd7c0yo-3ivcytm1",
+      "errors": [],
+      "states": 8,
+      "wins": 1,
+      "referencePathIds": [
+        "1,2",
+        "2,2",
+        "2,1",
+        "3,1",
+        "3,2",
+        "2,2",
+        "2,3"
+      ],
+      "referencePathLabels": [
+        "B3",
+        "C3",
+        "C2",
+        "D2",
+        "D3",
+        "C3",
+        "C4"
+      ],
+      "nodeCount": 6,
+      "edgeCount": 6,
+      "lamps": [
+        {
+          "id": "lamp-mwd7e65s-d894",
+          "name": "灯 1",
+          "direction": 6,
+          "on": true
+        },
+        {
+          "id": "lamp-mwd7e6sh-clx2",
+          "name": "灯 2",
+          "direction": 4,
+          "on": true
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "id": "level-mwd7rzb8-5gdc67wl",
+      "errors": [],
+      "states": 25,
+      "wins": 1,
+      "referencePathIds": [
+        "1,1",
+        "2,1",
+        "3,1",
+        "3,2",
+        "2,2",
+        "1,2",
+        "1,3",
+        "2,3"
+      ],
+      "referencePathLabels": [
+        "B2",
+        "C2",
+        "D2",
+        "D3",
+        "C3",
+        "B3",
+        "B4",
+        "C4"
+      ],
+      "nodeCount": 10,
+      "edgeCount": 11,
+      "lamps": [
+        {
+          "id": "lamp-mwd84ip7-i2xo",
+          "name": "灯 1",
+          "direction": 2,
+          "on": true
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "id": "level-mwb3r16m-j1sl2d96",
+      "errors": [],
+      "states": 50,
+      "wins": 4,
+      "referencePathIds": [
+        "1,1",
+        "2,1",
+        "3,1",
+        "3,2",
+        "2,2",
+        "1,2",
+        "1,3",
+        "2,3",
+        "3,3",
+        "3,2",
+        "4,2"
+      ],
+      "referencePathLabels": [
+        "B2",
+        "C2",
+        "D2",
+        "D3",
+        "C3",
+        "B3",
+        "B4",
+        "C4",
+        "D4",
+        "D3",
+        "E3"
+      ],
+      "nodeCount": 14,
+      "edgeCount": 15,
+      "lamps": [
+        {
+          "id": "L",
+          "name": "灯 1",
+          "direction": 0,
+          "on": true
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "id": "level-mwd85hy5-on81fq7v",
+      "errors": [],
+      "states": 18,
+      "wins": 2,
+      "referencePathIds": [
+        "1,1",
+        "2,1",
+        "3,1",
+        "3,2",
+        "2,2",
+        "1,2",
+        "1,3",
+        "2,3",
+        "3,3",
+        "3,2"
+      ],
+      "referencePathLabels": [
+        "B2",
+        "C2",
+        "D2",
+        "D3",
+        "C3",
+        "B3",
+        "B4",
+        "C4",
+        "D4",
+        "D3"
+      ],
+      "nodeCount": 11,
+      "edgeCount": 11,
+      "lamps": [
+        {
+          "id": "lamp-mwd85rsb-twse",
+          "name": "灯 1",
+          "direction": 6,
+          "on": false
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "id": "level-mwb2k30b-mk6y5xml",
+      "errors": [],
+      "states": 19,
+      "wins": 1,
+      "referencePathIds": [
+        "2,1",
+        "3,1",
+        "4,1",
+        "4,2",
+        "3,2",
+        "3,1",
+        "3,0"
+      ],
+      "referencePathLabels": [
+        "C2",
+        "D2",
+        "E2",
+        "E3",
+        "D3",
+        "D2",
+        "D1"
+      ],
+      "nodeCount": 10,
+      "edgeCount": 11,
+      "lamps": [
+        {
+          "id": "lamp-mwbftshw-qmdm",
+          "name": "灯 1",
+          "direction": 7,
+          "on": true
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "id": "level-mwb3kqjh-m916heur",
+      "errors": [],
+      "states": 40,
+      "wins": 2,
+      "referencePathIds": [
+        "2,3",
+        "3,3",
+        "4,3",
+        "4,2",
+        "3,2",
+        "3,3",
+        "3,4",
+        "2,4",
+        "1,4"
+      ],
+      "referencePathLabels": [
+        "C4",
+        "D4",
+        "E4",
+        "E3",
+        "D3",
+        "D4",
+        "D5",
+        "C5",
+        "B5"
+      ],
+      "nodeCount": 11,
+      "edgeCount": 12,
+      "lamps": [
+        {
+          "id": "lamp-mwb3hfqv-wtbz",
+          "name": "灯 1",
+          "direction": 7,
+          "on": true
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "id": "level-mwbgf6ym-o90ndtky",
+      "errors": [],
+      "states": 114,
+      "wins": 2,
+      "referencePathIds": [
+        "1,1",
+        "2,1",
+        "3,1",
+        "3,2",
+        "2,2",
+        "1,2",
+        "1,3",
+        "2,3",
+        "3,3",
+        "3,2",
+        "4,2"
+      ],
+      "referencePathLabels": [
+        "B2",
+        "C2",
+        "D2",
+        "D3",
+        "C3",
+        "B3",
+        "B4",
+        "C4",
+        "D4",
+        "D3",
+        "E3"
+      ],
+      "nodeCount": 13,
+      "edgeCount": 16,
+      "lamps": [
+        {
+          "id": "A",
+          "name": "灯 1",
+          "direction": 0,
+          "on": true
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "id": "level-mwbgf6ym-1mqbilyz",
+      "errors": [],
+      "states": 112,
+      "wins": 4,
+      "referencePathIds": [
+        "4,2",
+        "3,2",
+        "3,3",
+        "4,3",
+        "4,4",
+        "3,4",
+        "3,3",
+        "2,3",
+        "2,2",
+        "3,2",
+        "3,1",
+        "4,1",
+        "4,0"
+      ],
+      "referencePathLabels": [
+        "E3",
+        "D3",
+        "D4",
+        "E4",
+        "E5",
+        "D5",
+        "D4",
+        "C4",
+        "C3",
+        "D3",
+        "D2",
+        "E2",
+        "E1"
+      ],
+      "nodeCount": 13,
+      "edgeCount": 15,
+      "lamps": [
+        {
+          "id": "L",
+          "name": "灯 1",
+          "direction": 6,
+          "on": true
+        }
+      ]
+    }
+  ]
+}

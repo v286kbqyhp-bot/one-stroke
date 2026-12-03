@@ -28,16 +28,18 @@ export function risingEyeShadow(p,r,sx,sy,height){
  }
  return `<path data-eye-shadow="true" d="M${points.join('L')}Z"/>`;
 }
-export function shadowRibbon(a,b,sx,sy,width=16,tapered=false,blend=0,heightA=1,heightB=1){
+export function shadowRibbon(a,b,sx,sy,width=16,tapered=false,blend=0,heightA=1,heightB=1,start=0,end=1){
   const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
-  if(len<1)return '';
+  if(len<1||end<=start)return '';
   const nx=-dy/len,ny=dx/len;
   // Project the tube cross-section onto the plane. Its silhouette support in
   // the ribbon-normal direction includes both width and vertical relief.
   // Join both sampled boundaries as ONE filled path to avoid seams/overdraw.
   const count=Math.max(16,Math.ceil(len/3)),upper=[],lower=[];
   for(let i=0;i<=count;i++){
-    const t=i/count;
+    const at=start+(end-start)*i/count;
+    let lo=0,hi=1;for(let k=0;k<20;k++){const m=(lo+hi)/2,v=tapered?m+(ribbonAlong(m)-m)*blend:ribbonAlong(m);if(v<at)lo=m;else hi=m;}
+    const t=start===0&&end===1?i/count:(lo+hi)/2;
     const along=tapered?t+(ribbonAlong(t)-t)*blend:ribbonAlong(t);
     const w=tapered?liveRibbonWidth(t,width)+(ribbonWidth(t,width,len)-liveRibbonWidth(t,width))*blend:ribbonWidth(t,width,len);
     const h=heightA+(heightB-heightA)*along;

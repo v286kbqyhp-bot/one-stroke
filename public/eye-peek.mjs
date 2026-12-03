@@ -7,3 +7,11 @@ export function eyePeek(elapsed){
  const gaze=t<1.45?-1:t<1.8?-1+2*ease((t-1.45)/.35):t<3.3?1:t<3.65?1-2*ease((t-3.3)/.35):-1;
  return {open,gaze};
 }
+
+// Logical awake state excludes incidental hover, peeking and blinking.
+export function missingConnectionGaze(ids, coverage, triggers={}) {
+ const awake=new Set([...coverage.hand,...[...coverage.shadow.edges].flatMap(edge=>edge.split('|'))]);
+ if(coverage.won||!ids.every(id=>awake.has(id)||triggers[id]))return new Map();
+ const pair=coverage.missingEdges[0]?.split('|');
+ return pair?new Map([[pair[0],pair[1]],[pair[1],pair[0]]]):new Map();
+}

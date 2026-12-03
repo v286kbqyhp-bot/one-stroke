@@ -1,0 +1,5 @@
+brotli==1.2.1
+fonttools==4.68.0
+pillow==13.0.0
+pip==26.0.1
+vtracer==0.6.15

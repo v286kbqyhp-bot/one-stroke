@@ -1,10 +1,10 @@
 import {createIrisTransition} from './iris-transition.mjs?v=1';
-import {mountArtGame} from './game.mjs?v=merged-shadows-40';
+import {mountArtGame} from './game.mjs?v=eye-feedback-62';
 import {normalizeLevel,validateForPlay} from './editor/engine.mjs';
 import {createSwipeOutro} from './editor/swipe.mjs?v=buttons-1';
-import {mountCRT} from './crt.mjs?v=warm-1';
+import {mountCRT} from './crt.mjs?v=alpha-57';
 import {createSettlement} from './settlement.mjs?v=dungeon-1';
-import {createGameAudio} from './audio.mjs?v=mobile-preload-1';
+import {createGameAudio} from './audio.mjs?v=dark-shrine-1';
 import {createRouteJudge} from './route-judge.mjs';
 const $=id=>document.getElementById(id);
 for(const id of ['sound','music']){try{$(id).checked=localStorage.getItem(`one-line-${id}`)!=='off';}catch{}}
@@ -27,7 +27,7 @@ const settlement=createSettlement({host:$('play-page'),async onContinue(){
  if(index===levels.length-1){await navigator.clipboard.writeText('1152565889@qq.com');$('accessible').textContent='Email copied';return;}
  const next=index+1;if(await settlement.leave()){loadLevel(next);board.classList.remove('level-enter');void board.getBoundingClientRect();board.classList.add('level-enter');}
 }});
-const outro=createSwipeOutro({wrap:game,page:$('play-page'),next:$('next-scene'),prompt:$('outro-prompt'),onComplete(){art?.destroy();$('accessible').textContent='八关完成';window.dispatchEvent(new CustomEvent('one-line:swipe-up-complete',{detail:{levelId:index+1,title:levels[index].title,container:$('next-scene')}}));}});
+const outro=createSwipeOutro({wrap:game,page:$('play-page'),next:$('next-scene'),prompt:$('outro-prompt'),onComplete(){art?.destroy();$('accessible').textContent=`${levels.length} 关完成`;window.dispatchEvent(new CustomEvent('one-line:swipe-up-complete',{detail:{levelId:index+1,title:levels[index].title,container:$('next-scene')}}));}});
 function loadLevel(n,{withinIris=false}={}){
  if(!withinIris)iris.cancel();
  clearTimeout(nextTimer);settlement.hide();outro.setReady(false);art?.destroy();index=n;
@@ -43,7 +43,7 @@ function loadLevel(n,{withinIris=false}={}){
      const source=art.getIris();
      if(final){void iris.play(source,()=>settlement.show(true),()=>({x:source.x,y:source.y,r:0}));}
      else{void iris.play(source,()=>loadLevel(index+1,{withinIris:true}),()=>art.getIris(levels[index].start));}
-   },450);
+   },1000);
 
  }});
  if(unlocked)board.focus({preventScroll:true});
@@ -69,18 +69,20 @@ for(const id of ['sound','music']){$(id).onchange=()=>{
 };}
 const startup=$('startup'),preloadedImages=[];
 async function prepareGame(){
- if(loadingAssets||assetsReady)return;loadingAssets=true;startup.disabled=true;startup.textContent='加载资源 0%';
- let completed=0;const total=14,done=()=>{startup.textContent=`加载资源 ${Math.round(++completed/total*100)}%`;};
+ if(loadingAssets||assetsReady)return;loadingAssets=true;startup.disabled=true;startup.textContent='加载资源 0%';$('loading-progress').value=0;$('loading-screen').setAttribute('aria-busy','true');
+ let completed=0,audioCompleted=0;const total=6+audio.preloadAssetCount;
+ const update=()=>{const percent=Math.min(100,Math.round((completed+audioCompleted)/total*100));startup.textContent=`加载资源 ${percent}%`;$('loading-progress').value=percent;};
+ const done=()=>{completed++;update();};
  try{
   const pictures=['./assets/eldritch-cover.svg','./assets/error-cross-paint.png','./assets/settlement/wave-traced.svg','./assets/settlement/laugh-traced.svg'];
   const results=await Promise.allSettled([
    ...pictures.map(async url=>{const image=new Image();image.src=url;await image.decode();preloadedImages.push(image);done();}),
    document.fonts.load('32px WinSpray','WINThanks for playing!').then(done),
-   audio.preload(()=>done()),
+   audio.preload(count=>{audioCompleted=count;update();}).then(()=>{audioCompleted=audio.preloadAssetCount;update();}),
    (async()=>{
     const response=await fetch('./levels.json');if(!response.ok)throw new Error('关卡文件加载失败');
     const data=await response.json();levels=(Array.isArray(data)?data:data.levels).map(item=>normalizeLevel(item.level||item));
-    if(levels.length!==8)throw new Error('需要完整的八关数据');
+    if(!levels.length)throw new Error('关卡数据为空');
     for(const level of levels){const errors=validateForPlay(level);if(errors.length)throw new Error(`${level.title}: ${errors.join('；')}`);}
     done();
    })()
@@ -89,7 +91,7 @@ async function prepareGame(){
   $('level-list').replaceChildren();
   for(let n=0;n<levels.length;n++){const button=document.createElement('button');button.type='button';button.dataset.level=String(n);button.textContent=String(n+1);button.setAttribute('aria-label',`第 ${n+1} 关`);$('level-list').append(button);}
   loadLevel(0);assetsReady=true;$('loading-screen').hidden=true;$('loading-screen').setAttribute('aria-busy','false');$('device').inert=false;document.body.classList.remove('loading');game.inert=false;game.style.opacity='1';board.focus({preventScroll:true});
- }catch(error){startup.textContent='加载失败，点击重试';startup.disabled=false;console.warn('资源准备失败',error);}
+ }catch(error){startup.textContent='加载失败，点击重试';startup.disabled=false;$('loading-screen').setAttribute('aria-busy','false');console.warn('资源准备失败',error);}
  finally{loadingAssets=false;}
 }
 startup.addEventListener('click',()=>void prepareGame());
